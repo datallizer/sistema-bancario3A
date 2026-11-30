@@ -1,0 +1,568 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700&display=swap");
+
+:root {
+  --onyx-ink: #0d0d0f;
+  --onyx-surface: #151619;
+  --onyx-card: #1a1b1e;
+  --onyx-slate: #2c2e33;
+  --onyx-line: rgba(255, 255, 255, 0.1);
+  --onyx-white: #ffffff;
+  --onyx-silver: #a0a4ab;
+  --onyx-muted: #747981;
+  --onyx-success: #3e8f74;
+  --onyx-success-soft: #17362c;
+  --onyx-danger: #aa4a4f;
+  --onyx-danger-soft: #3c2023;
+  --font-body: "DM Sans", sans-serif;
+  --font-display: "Manrope", sans-serif;
+}
+
+body.onyx-body,
+.onyx-shell,
+.onyx-topbar,
+main {
+  overflow-x: hidden !important;
+  max-width: 100% !important;
+}
+
+body.onyx-body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: #09090b;
+  color: var(--onyx-white);
+  font-family: var(--font-body);
+}
+
+h1, h2, h3, .onyx-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.03em;
+}
+
+.onyx-shell {
+  min-height: 100vh;
+  background-color: var(--onyx-ink);
+}
+
+.onyx-sidebar {
+  background-color: #111214;
+  border-right: 1px solid var(--onyx-line);
+  min-height: 100vh;
+}
+
+.onyx-topbar {
+  height: 76px;
+  padding-right: 20px !important;
+  background-color: var(--onyx-ink);
+  border-bottom: 1px solid var(--onyx-line);
+}
+
+/* Panel izquierdo de Login / Registro */
+.onyx-brand-panel {
+  position: relative;
+  overflow: hidden;
+  background-color: #09090b;
+  border-right: 1px solid var(--onyx-line);
+  min-height: 100vh;
+}
+
+.onyx-brand-panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    to bottom,
+    rgba(9, 9, 11, 0.04) 0%,
+    rgba(13, 13, 15, 0.35) 58%,
+    var(--onyx-ink) 86%
+  );
+  pointer-events: none;
+}
+
+.onyx-brand-panel > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Piedra estática, grande y centrada en escritorio */
+.onyx-hero-logo {
+  position: absolute !important;
+  top: 76px !important;
+  left: 50% !important;
+  right: auto !important;
+  transform: translateX(-50%) !important;
+  z-index: 0 !important;
+  width: 390px !important;
+  max-width: 84% !important;
+  height: auto !important;
+  margin: 0 !important;
+  object-fit: contain;
+  border-radius: 14px;
+  animation: none !important;
+  transition: none !important;
+  -webkit-mask-image: radial-gradient(
+    ellipse 85% 80% at 50% 48%,
+    #000 58%,
+    rgba(0, 0, 0, 0.65) 80%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 85% 80% at 50% 48%,
+    #000 58%,
+    rgba(0, 0, 0, 0.65) 80%,
+    transparent 100%
+  );
+}
+
+.onyx-auth-copy-bottom {
+  padding-top: 390px !important;
+  animation: none !important;
+  transition: none !important;
+}
+
+.onyx-auth-form-panel {
+  animation: none !important;
+  transition: none !important;
+}
+
+.onyx-auth-mobile-hero {
+  width: 150px !important;
+  height: auto;
+  object-fit: contain;
+  border-radius: 10px;
+  display: block;
+}
+
+/* Solo logo en la barra lateral izquierda (escritorio) */
+.onyx-sidebar .onyx-top-logo-wrap {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background-color: transparent !important;
+  border: none !important;
+  border-radius: 8px !important;
+  padding: 6px 0 !important;
+  width: 100% !important;
+  height: 116px !important;
+  max-width: 100% !important;
+  overflow: visible !important;
+  line-height: 1;
+}
+
+.onyx-sidebar .onyx-top-logo-wrap img {
+  height: 108px !important;
+  width: auto !important;
+  max-width: 100% !important;
+  object-fit: contain !important;
+  display: block !important;
+}
+
+/* En escritorio (>= 768px) ocultamos logos duplicados en topbar y main */
+@media (min-width: 768px) {
+  .onyx-topbar .onyx-top-logo-wrap,
+  main .onyx-top-logo-wrap {
+    display: none !important;
+  }
+}
+
+.onyx-mobile-brand-logo {
+  height: 28px;
+  width: auto;
+  max-width: 76px;
+  object-fit: contain;
+  display: block;
+}
+
+/* Ajustes exclusivos para móvil (< 768px) sin afectar escritorio */
+@media (max-width: 767.98px) {
+  .onyx-auth-mobile-stage {
+    align-items: flex-start !important;
+    padding: 20px 18px 36px 18px !important;
+    background-color: #0d0d0f !important;
+  }
+
+  .onyx-auth-mobile-hero-wrap {
+    position: relative;
+    width: calc(100% + 36px);
+    margin-left: -18px;
+    margin-right: -18px;
+    display: flex;
+    justify-content: center;
+    padding-top: 10px;
+    z-index: 1;
+  }
+
+  .onyx-auth-mobile-hero-wrap::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 185px;
+    background: linear-gradient(
+      to bottom,
+      rgba(13, 13, 15, 0) 0%,
+      rgba(13, 13, 15, 0.72) 56%,
+      #0d0d0f 100%
+    );
+    pointer-events: none;
+  }
+
+  .onyx-auth-mobile-hero {
+    width: 400px !important;
+    max-width: 98vw !important;
+    height: auto !important;
+    margin: 0 auto !important;
+    border-radius: 18px;
+    display: block !important;
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      #000 46%,
+      rgba(0, 0, 0, 0.55) 76%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      #000 46%,
+      rgba(0, 0, 0, 0.55) 76%,
+      transparent 100%
+    );
+  }
+
+  .onyx-auth-mobile-body {
+    position: relative;
+    z-index: 2;
+    margin-top: -52px;
+    padding: 6px 2px 16px 2px;
+  }
+
+  .onyx-auth-mobile-title {
+    font-size: 1.22rem !important;
+    font-weight: 500 !important;
+    color: var(--onyx-silver);
+    margin-bottom: 16px !important;
+  }
+
+  .onyx-auth-field {
+    background-color: rgba(34, 36, 40, 0.94) !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    padding: 12px 14px !important;
+    font-size: 0.94rem !important;
+    backdrop-filter: blur(8px);
+  }
+
+  .onyx-topbar {
+    height: 62px;
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+    border-bottom: none !important;
+  }
+
+  .onyx-mobile-stone-badge {
+    width: 34px;
+    height: 34px;
+    object-fit: cover;
+    border-radius: 50%;
+    flex: none;
+  }
+
+  .onyx-mobile-brand-wordmark {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+    color: var(--onyx-white);
+  }
+
+  .onyx-mobile-brand-wordmark strong {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+
+  .onyx-mobile-brand-wordmark small {
+    font-size: 0.52rem;
+    letter-spacing: 0.22em;
+    color: var(--onyx-silver);
+    margin-top: 2px;
+  }
+
+  .onyx-mobile-bell-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid var(--onyx-line);
+    background-color: var(--onyx-card);
+    color: var(--onyx-white);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+  }
+
+  .onyx-mobile-bell-btn.is-active {
+    background-color: var(--onyx-white);
+    color: var(--onyx-ink);
+  }
+
+  main .onyx-top-logo-wrap {
+    display: none !important;
+  }
+
+  .onyx-shell main {
+    padding: 8px 14px 86px 14px !important;
+  }
+
+  .onyx-client-title {
+    font-size: 1.65rem !important;
+  }
+
+  .onyx-balance-card {
+    min-height: 162px !important;
+  }
+
+  .onyx-quick-btn {
+    min-height: 82px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    padding: 10px 6px !important;
+  }
+
+  .onyx-quick-icon {
+    font-size: 1.15rem;
+    line-height: 1;
+    margin-bottom: 6px;
+    color: var(--onyx-silver);
+  }
+
+  .onyx-mobile-nav {
+    position: fixed !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    z-index: 1030 !important;
+    background-color: #111214 !important;
+    border-top: 1px solid var(--onyx-line) !important;
+    padding: 6px 8px !important;
+    display: flex !important;
+    align-items: stretch !important;
+    justify-content: space-around !important;
+    gap: 4px !important;
+  }
+
+  .onyx-mobile-nav-item {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 6px 4px !important;
+    border-radius: 8px !important;
+    color: var(--onyx-silver) !important;
+    text-decoration: none !important;
+    font-size: 0.68rem !important;
+    line-height: 1.15 !important;
+    background-color: transparent !important;
+    border: none !important;
+    appearance: none !important;
+    -webkit-appearance: none !important;
+  }
+
+  .onyx-mobile-nav-item.active {
+    background-color: var(--onyx-white) !important;
+    color: var(--onyx-ink) !important;
+    font-weight: 700 !important;
+  }
+}
+
+.onyx-card-gear {
+  color: var(--onyx-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.onyx-card-gear:hover {
+  color: var(--onyx-white);
+}
+
+.onyx-card {
+  background-color: var(--onyx-card);
+  border: 1px solid var(--onyx-slate);
+  border-radius: 12px;
+}
+
+.onyx-balance-card {
+  background: linear-gradient(135deg, #222326, #17181b);
+  border: 1px solid var(--onyx-slate);
+  border-radius: 12px;
+  min-height: 235px;
+}
+
+.onyx-quick-btn {
+  min-height: 128px;
+  background-color: var(--onyx-surface);
+  border: 1px solid var(--onyx-slate);
+  border-radius: 8px;
+  color: var(--onyx-white);
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 12px;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.onyx-quick-btn:hover {
+  border-color: var(--onyx-white);
+  background-color: #1d1f24;
+  color: var(--onyx-white);
+}
+
+.onyx-input {
+  background-color: var(--onyx-surface) !important;
+  border: 1px solid var(--onyx-slate) !important;
+  color: var(--onyx-white) !important;
+  border-radius: 8px !important;
+}
+
+.onyx-input::placeholder {
+  color: var(--onyx-muted) !important;
+}
+
+.onyx-input:focus {
+  border-color: var(--onyx-white) !important;
+  box-shadow: none !important;
+}
+
+.onyx-nav-link {
+  color: var(--onyx-silver);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+
+.onyx-nav-link:hover {
+  color: var(--onyx-white);
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.onyx-nav-link.active {
+  background-color: var(--onyx-white);
+  color: var(--onyx-ink);
+  font-weight: 700;
+}
+
+.onyx-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: var(--onyx-slate);
+  border: 1px solid #3a3d43;
+  color: var(--onyx-white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  flex: none;
+}
+
+.onyx-move-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background-color: var(--onyx-slate);
+  color: var(--onyx-silver);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  flex: none;
+}
+
+.onyx-move-icon.in {
+  background-color: var(--onyx-success-soft);
+  color: #75bca4;
+}
+
+.onyx-movement-row {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) 125px 115px;
+  gap: 12px;
+  align-items: center;
+  min-height: 62px;
+  border-top: 1px solid var(--onyx-line);
+}
+
+@media (max-width: 575.98px) {
+  .onyx-movement-row {
+    grid-template-columns: 32px minmax(0, 1fr) auto;
+  }
+}
+
+.onyx-eyebrow {
+  font-size: 0.68rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--onyx-silver);
+  font-weight: 700;
+}
+
+.onyx-muted {
+  color: var(--onyx-silver);
+}
+
+.onyx-session-pill {
+  padding: 6px 10px;
+  border: 1px solid var(--onyx-line);
+  border-radius: 999px;
+  color: #75bca4;
+  font-size: 0.72rem;
+}
+
+.onyx-secure-box {
+  background-color: var(--onyx-card);
+  border: 1px solid var(--onyx-line);
+  border-radius: 9px;
+  padding: 12px;
+}
+
+.amount-in {
+  color: #75bca4;
+  font-weight: 700;
+}
+
+.amount-out {
+  color: #d8787d;
+  font-weight: 700;
+}
+
+.btn-onyx-primary {
+  background-color: var(--onyx-white);
+  color: var(--onyx-ink);
+  border: 1px solid var(--onyx-white);
+  font-weight: 700;
+  border-radius: 8px;
+}
+
+.btn-onyx-primary:hover {
+  background-color: #e6e7ea;
+  color: var(--onyx-ink);
+}
+
+.btn-onyx-secondary {
+  background-color: transparent;
+  color: var(--onyx-white);
+  border: 1px solid #3a3d43;
+  border-radius: 8px;
+}
+
+.btn-onyx-secondary:hover {
+  background-color: rgba(255, 255, 255, 0.06);
+  color: var(--onyx-white);
+}
