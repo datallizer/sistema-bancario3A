@@ -146,14 +146,15 @@ ob_start();
     }
 
     function escapeHtml(str) {
-      return String(str ?? '').replace(/[&<>"']/g, function (m) {
-        if (m === '&') return '&';
-        if (m === '<') return '<';
-        if (m === '>') return '>';
-        if (m === '"') return '"';
-        return ''';
-      });
-    }
+  return String(str ?? '').replace(/[&<>"']/g, function (m) {
+    if (m === '&') return '&amp;';
+    if (m === '<') return '&lt;';
+    if (m === '>') return '&gt;';
+    if (m === '"') return '&quot;';
+    if (m === "'") return '&#039;';
+    return m;
+  });
+}
 
     function formatMoney(num) {
       const n = Number(num) || 0;

@@ -114,3 +114,4 @@ INSERT INTO codes (codigo, tipo, monto) VALUES
 ('DEP-2500-MXN', 'deposit', 2500.00),
 ('DEP-5000-MXN', 'deposit', 5000.00);
 ?>
+
