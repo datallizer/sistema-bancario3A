@@ -24,7 +24,6 @@ $zeroBalanceCount = count(array_filter($clientList, fn($c) => round((float)($c['
       <h1 class="h3 fw-bold mb-1">Directorio de clientes</h1>
       <p class="onyx-muted small mb-0">Consulta perfiles, cuentas y movimientos con acceso controlado.</p>
     </div>
-    <a href="index.php?view=register" class="btn btn-onyx-primary btn-sm px-3 py-2">+ Nuevo cliente</a>
   </div>
 
   <div class="row g-3 mb-4">
@@ -119,7 +118,7 @@ $zeroBalanceCount = count(array_filter($clientList, fn($c) => round((float)($c['
     </div>
 
     <div class="pt-3 mt-2 onyx-muted small">
-      i   La eliminación solo se habilita cuando el saldo es exactamente $0.00.
+      i   La eliminación solo se habilita cuando el saldo es exactamente $0.00.
     </div>
   </div>
 

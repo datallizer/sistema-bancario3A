@@ -2,7 +2,7 @@
 $isRegister = (($view ?? 'login') === 'register');
 $selectedRole = (($_POST['reg_role'] ?? 'client') === 'admin') ? 'admin' : 'client';
 $hasAuthImg = file_exists(__DIR__ . '/../assets/img/onyx-auth.jpg');
-$adminCodePlaceholder = defined('ADMIN_ACCESS_CODE') ? ADMIN_ACCESS_CODE : 'Codigo de acceso';
+$adminCodePlaceholder = defined('ADMIN_ACCESS_CODE') ? ADMIN_ACCESS_CODE : 'ONYX-ADM-9482';
 ?>
 <div class="container-fluid p-0">
   <div class="row g-0 min-vh-100">
@@ -10,7 +10,7 @@ $adminCodePlaceholder = defined('ADMIN_ACCESS_CODE') ? ADMIN_ACCESS_CODE : 'Codi
       <?php if ($hasAuthImg): ?>
         <img
           src="assets/img/onyx-auth.jpg"
-          alt="Onyx Capital"
+          alt="ONYX CAPITAL"
           class="onyx-hero-logo"
         >
       <?php endif; ?>
@@ -18,8 +18,8 @@ $adminCodePlaceholder = defined('ADMIN_ACCESS_CODE') ? ADMIN_ACCESS_CODE : 'Codi
       <div class="onyx-eyebrow">ONYX CAPITAL</div>
 
       <div class="onyx-auth-copy-bottom">
-        <div class="onyx-eyebrow mb-2">Onyx Capital</div>
-        <h2 class="h1 fw-bold mb-3">Tu capital, protegido con precision.</h2>
+        <div class="onyx-eyebrow mb-2">ONYX CAPITAL</div>
+        <h2 class="h1 fw-bold mb-3">Tu capital, protegido con precisión.</h2>
         <p class="onyx-muted mb-0">Una experiencia bancaria privada, simple y segura para cada movimiento.</p>
       </div>
 
@@ -32,25 +32,25 @@ $adminCodePlaceholder = defined('ADMIN_ACCESS_CODE') ? ADMIN_ACCESS_CODE : 'Codi
           <div class="d-flex d-lg-none justify-content-between align-items-center mb-1 pb-2 border-bottom border-secondary border-opacity-25">
             <span class="onyx-eyebrow">ONYX CAPITAL</span>
             <a href="index.php?view=login" class="btn btn-onyx-secondary btn-sm py-1 px-2">
-              ← Iniciar sesion
+              ← Iniciar sesión
             </a>
           </div>
         <?php endif; ?>
 
         <?php if ($hasAuthImg): ?>
           <div class="d-lg-none onyx-auth-mobile-hero-wrap">
-            <img src="assets/img/onyx-auth.jpg" alt="Onyx Capital" class="onyx-auth-mobile-hero">
+            <img src="assets/img/onyx-auth.jpg" alt="ONYX CAPITAL" class="onyx-auth-mobile-hero">
           </div>
         <?php endif; ?>
 
         <div class="onyx-auth-mobile-body">
           <div class="onyx-eyebrow d-none d-lg-block mb-1"><?= $isRegister ? 'Nueva cuenta' : 'Acceso seguro' ?></div>
           <h1 class="h2 fw-bold mb-1 onyx-auth-mobile-title">
-            <?= $isRegister ? 'Crea tu perfil' : 'Bienvenido a <span class="text-white">ONIX CAPITAL</span>' ?>
+            <?= $isRegister ? 'Crea tu perfil' : 'Bienvenido a <span class="text-white">ONYX CAPITAL</span>' ?>
           </h1>
           <p class="onyx-muted small mb-3 d-none d-lg-block">
             <?= $isRegister
-              ? 'Nombre de usuario, contrasena y telefono son obligatorios.'
+              ? 'Nombre de usuario, contraseña y teléfono son obligatorios.'
               : 'Ingresa tus credenciales para continuar.' ?>
           </p>
 
@@ -86,28 +86,28 @@ $adminCodePlaceholder = defined('ADMIN_ACCESS_CODE') ? ADMIN_ACCESS_CODE : 'Codi
               </div>
 
               <div class="col-md-6">
-                <label class="form-label small fw-semibold" for="regPhone">Numero telefonico</label>
+                <label class="form-label small fw-semibold" for="regPhone">Número telefónico</label>
                 <input type="tel" id="regPhone" name="reg_phone" class="form-control onyx-input" placeholder="+52 55 2840 1936" autocomplete="tel" required value="<?= h($_POST['reg_phone'] ?? '') ?>">
               </div>
 
               <div class="col-md-6">
-                <label class="form-label small fw-semibold" for="regPassword">Contrasena</label>
+                <label class="form-label small fw-semibold" for="regPassword">Contraseña</label>
                 <input type="password" id="regPassword" name="reg_password" class="form-control onyx-input" placeholder="••••••••" autocomplete="new-password" required>
               </div>
 
               <div class="col-md-6">
-                <label class="form-label small fw-semibold" for="regAdminCode">Codigo de administrador (si aplica)</label>
+                <label class="form-label small fw-semibold" for="regAdminCode">Código de administrador (si aplica)</label>
                 <input type="text" id="regAdminCode" name="reg_admin_code" class="form-control onyx-input" placeholder="<?= h($adminCodePlaceholder) ?>" value="<?= h($_POST['reg_admin_code'] ?? '') ?>">
               </div>
 
               <div class="col-12 pt-2 d-flex flex-column gap-2">
                 <button type="submit" class="btn btn-onyx-primary w-100 py-2">Crear cuenta</button>
-                <a href="index.php?view=login" class="btn btn-onyx-secondary w-100 py-2">Volver a inicio de sesion</a>
+                <a href="index.php?view=login" class="btn btn-onyx-secondary w-100 py-2">Volver a inicio de sesión</a>
               </div>
             </form>
 
             <div class="text-center mt-4 small onyx-muted">
-              Ya tienes una cuenta? <a href="index.php?view=login" class="text-white">Iniciar sesion</a>
+              ¿Ya tienes una cuenta? <a href="index.php?view=login" class="text-white">Iniciar sesión</a>
             </div>
           <?php else: ?>
             <form method="POST" action="index.php?view=login" class="d-flex flex-column gap-3" novalidate>
@@ -119,8 +119,13 @@ $adminCodePlaceholder = defined('ADMIN_ACCESS_CODE') ? ADMIN_ACCESS_CODE : 'Codi
               </div>
 
               <div>
-                <label class="form-label small fw-semibold d-none d-lg-block" for="loginPassword">Contrasena</label>
-                <input type="password" id="loginPassword" name="password" class="form-control onyx-input onyx-auth-field" placeholder="Contrasena" autocomplete="current-password" required>
+                <label class="form-label small fw-semibold d-none d-lg-block" for="loginPassword">Contraseña</label>
+                <input type="password" id="loginPassword" name="password" class="form-control onyx-input onyx-auth-field" placeholder="Contraseña" autocomplete="current-password" required>
+              </div>
+
+              <div>
+                <label class="form-label small fw-semibold d-none d-lg-block" for="loginAdminCode">Código de administrador (si aplica)</label>
+                <input type="password" id="loginAdminCode" name="login_admin_code" class="form-control onyx-input onyx-auth-field" placeholder="Código de administrador (si aplica)" autocomplete="one-time-code" value="<?= h($_POST['login_admin_code'] ?? '') ?>">
               </div>
 
               <div class="d-none d-lg-flex justify-content-between align-items-center small">
@@ -131,16 +136,16 @@ $adminCodePlaceholder = defined('ADMIN_ACCESS_CODE') ? ADMIN_ACCESS_CODE : 'Codi
                 <a href="index.php?view=register" class="text-white">Crear cuenta</a>
               </div>
 
-              <button type="submit" class="btn btn-onyx-primary w-100 py-2 mt-1">Iniciar sesion</button>
+              <button type="submit" class="btn btn-onyx-primary w-100 py-2 mt-1">Iniciar sesión</button>
 
               <div class="p-3 rounded-3 onyx-card small onyx-muted mt-2 d-none d-lg-block">
-                <strong class="text-white d-block mb-1">Acceso segun tu perfil</strong>
-                Inicia sesion con tu cuenta registrada de cliente o administrador para acceder a tu portal.
+                <strong class="text-white d-block mb-1">Acceso según tu perfil</strong>
+                Inicia sesión con tu cuenta registrada de cliente o administrador para acceder a tu portal.
               </div>
             </form>
 
             <div class="text-center mt-4 small onyx-muted">
-              Aun no tienes una cuenta? <a href="index.php?view=register" class="text-white">Crear cuenta</a>
+              ¿Aún no tienes una cuenta? <a href="index.php?view=register" class="text-white">Crear cuenta</a>
             </div>
           <?php endif; ?>
         </div>

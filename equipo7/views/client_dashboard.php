@@ -88,7 +88,7 @@ $filter = $_GET['filter'] ?? 'all';
     <div class="onyx-eyebrow mb-1">Operación</div>
     <h1 class="h3 fw-bold mb-1"><?= $isDeposit ? 'Depositar fondos' : 'Nueva transferencia' ?></h1>
     <p class="onyx-muted small mb-0">
-      <?= $isDeposit ? 'Agrega saldo a tu cuenta Onyx registrada.' : 'Envía fondos desde tu única cuenta registrada.' ?>
+      <?= $isDeposit ? 'Agrega saldo a tu cuenta ONYX registrada.' : 'Envía fondos desde tu única cuenta registrada.' ?>
     </p>
   </div>
 
@@ -108,7 +108,7 @@ $filter = $_GET['filter'] ?? 'all';
         <?php if (!$isDeposit): ?>
           <div>
             <label class="form-label small fw-semibold">Cuenta o cliente destinatario</label>
-            <input type="text" name="recipient" class="form-control onyx-input" value="<?= h($_POST['recipient'] ?? 'Elena Ruiz · •• 1039') ?>">
+            <input type="text" name="recipient" class="form-control onyx-input" placeholder="Cuenta o destinatario" value="<?= h($_POST['recipient'] ?? '') ?>">
           </div>
         <?php endif; ?>
 
@@ -124,7 +124,7 @@ $filter = $_GET['filter'] ?? 'all';
 
         <div>
           <label class="form-label small fw-semibold">Código de seguridad</label>
-          <input type="text" name="security_code" class="form-control onyx-input" placeholder="Ej. 104829" value="<?= h($_POST['security_code'] ?? '') ?>">
+          <input type="text" name="security_code" class="form-control onyx-input" placeholder="104829" value="<?= h($_POST['security_code'] ?? '') ?>">
         </div>
 
         <div class="row g-2 pt-2">
