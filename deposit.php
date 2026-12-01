@@ -3,12 +3,12 @@
 $pageTitle = 'Realizar depósito — ByteBank';
 $headerTitle = 'Realizar depósito';
 $headerSubtitle = 'Agrega saldo a tu cuenta ByteBank';
-$userName = 'Alonso Gaming';
-$userInitials = 'AG';
+$userName = 'Cliente';
+$userInitials = 'CL';
 
-$originAccountMask = '•••• 7653';
-$availableBalance = 18420.50;
-$phoneEnding = '48';
+$originAccountMask = '•••• ••••';
+$availableBalance = 0.00;
+$phoneEnding = '••';
 
 $formattedBalance = '$' . number_format($availableBalance, 2, '.', ',');
 
@@ -29,7 +29,7 @@ ob_start();
           </div>
         </div>
 
-        <form method="POST" action="#" class="d-flex flex-column gap-3">
+        <form id="deposit-form" method="POST" action="#" class="d-flex flex-column gap-3">
           <div>
             <label for="deposit-amount" class="bb-label">Cantidad a ingresar a la cuenta</label>
             <div class="input-group">
@@ -37,7 +37,7 @@ ob_start();
               <input
                 type="number"
                 step="0.01"
-                min="1"
+                min="0.01"
                 id="deposit-amount"
                 name="amount"
                 placeholder="0.00"
@@ -55,24 +55,24 @@ ob_start();
               <div>
                 <div class="fw-bolder small" style="color:#2b463a;">Código de validación</div>
                 <p class="text-secondary mb-0" style="font-size:0.75rem;">
-                  Enviamos un código de 6 dígitos al teléfono terminado en •• <?= htmlspecialchars($phoneEnding, ENT_QUOTES, 'UTF-8') ?>.
+                  Ingresa el código de depósito asociado al monto seleccionado (ej. DEP-500-MXN).
                 </p>
               </div>
             </div>
             <input
               type="text"
+              id="deposit-code"
               name="validation_code"
-              inputmode="numeric"
-              pattern="[0-9]{6}"
-              maxlength="6"
-              placeholder="—  —  —  —  —  —"
-              class="form-control bg-white text-center fw-black fs-5 mt-3 rounded-3"
-              style="height:46px;letter-spacing:0.35em;border-color:#d6e1da;"
+              placeholder="Ej. DEP-500-MXN"
+              class="form-control bg-white text-center fw-bold fs-5 mt-3 rounded-3"
+              style="height:46px;letter-spacing:0.12em;border-color:#d6e1da;"
               required
             >
           </div>
 
-          <button type="submit" class="btn-bytebank w-100 mt-2">
+          <div id="deposit-alert" class="alert py-2 px-3 small fw-semibold mb-0 rounded-3 d-none" role="alert"></div>
+
+          <button id="deposit-submit-btn" type="submit" class="btn-bytebank w-100 mt-2">
             <span>Confirmar depósito</span>
             <i class="bi bi-arrow-right"></i>
           </button>
@@ -87,10 +87,10 @@ ob_start();
           Cuenta de destino
         </div>
         <div class="small text-white-50 mt-4">Cuenta ByteBank</div>
-        <div class="fw-bolder small mt-1"><?= htmlspecialchars($originAccountMask, ENT_QUOTES, 'UTF-8') ?></div>
+        <div id="deposit-account-label" class="fw-bolder small mt-1"><?= htmlspecialchars($originAccountMask, ENT_QUOTES, 'UTF-8') ?></div>
         <hr class="border-white border-opacity-10 my-4">
         <div class="small text-white-50" style="font-size:0.75rem;">Saldo disponible</div>
-        <div class="fw-black fs-4 mt-1"><?= htmlspecialchars($formattedBalance, ENT_QUOTES, 'UTF-8') ?></div>
+        <div id="deposit-balance-label" class="fw-black fs-4 mt-1"><?= htmlspecialchars($formattedBalance, ENT_QUOTES, 'UTF-8') ?></div>
       </div>
 
       <div class="bb-panel p-4">
@@ -103,6 +103,90 @@ ob_start();
     </div>
   </div>
 </div>
+
+<script>
+  (function () {
+    const form = document.getElementById('deposit-form');
+    const alertBox = document.getElementById('deposit-alert');
+    const submitBtn = document.getElementById('deposit-submit-btn');
+
+    function formatBalance(num) {
+      const n = Number(num) || 0;
+      return '$' + n.toLocaleString('en-US', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+    }
+
+    function getInitials(username) {
+      const clean = String(username || 'BB').trim();
+      const parts = clean.split(/[\s._-]+/).filter(Boolean);
+      return parts.length >= 2
+        ? (parts[0][0] + parts[1][0]).toUpperCase()
+        : clean.slice(0, 2).toUpperCase();
+    }
+
+    function showFeedback(msg, isSuccess) {
+      if (!alertBox) return;
+      alertBox.textContent = msg;
+      alertBox.classList.remove('d-none', 'alert-danger', 'alert-success');
+      alertBox.classList.add(isSuccess ? 'alert-success' : 'alert-danger');
+    }
+
+    function applyUserUI(u) {
+      const username = u.username || 'Cliente';
+      const initials = getInitials(username);
+
+      document.querySelectorAll('header .rounded-circle.fw-bolder').forEach((badge) => {
+        if (!badge.querySelector('i')) badge.textContent = initials;
+      });
+      const headerUserNameEl = document.querySelector('header .d-none.d-sm-block.lh-sm .fw-bold');
+      if (headerUserNameEl) headerUserNameEl.textContent = username;
+
+      const accEl = document.getElementById('deposit-account-label');
+      if (accEl && u.account_number) accEl.textContent = u.account_number;
+
+      const balEl = document.getElementById('deposit-balance-label');
+      if (balEl) balEl.textContent = formatBalance(u.balance);
+    }
+
+    async function loadSession() {
+      const res = await bbApi('session_info');
+      if (!res || !res.status || !res.user) {
+        window.location.href = 'login.php';
+        return;
+      }
+      if (res.user.role === 'admin') {
+        window.location.href = 'admin.php';
+        return;
+      }
+      applyUserUI(res.user);
+    }
+
+    form?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (alertBox) alertBox.classList.add('d-none');
+
+      const amount = parseFloat(document.getElementById('deposit-amount')?.value || '0');
+      const code = document.getElementById('deposit-code')?.value.trim() || '';
+
+      submitBtn.disabled = true;
+      const res = await bbApi('deposit', { amount, code });
+      submitBtn.disabled = false;
+
+      if (!res || !res.status) {
+        showFeedback(res?.message || 'No fue posible acreditar el depósito.', false);
+        return;
+      }
+
+      showFeedback(res.message || 'Depósito acreditado.', true);
+      form.reset();
+      await loadSession();
+    });
+
+    document.addEventListener('DOMContentLoaded', loadSession);
+  })();
+</script>
 <?php
 $appContent = ob_get_clean();
 $currentScreen = 'deposit';

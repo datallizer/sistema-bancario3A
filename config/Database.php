@@ -4,7 +4,7 @@ class Database {
 private string $host = "localhost";
 private string $db_name = "sistema_bancario";
 private string $username = "root";
-private string $password = ""; // Contraseña vacía por defecto en XAMPP Windows
+private string $password = "Alejandr@119"; // Contraseña vacía por defecto en XAMPP Windows
 private ?PDO $conn = null;
 /**
 * Establece y retorna una instancia única de conexión PDO a MySQL.

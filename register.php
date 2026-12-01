@@ -2,16 +2,6 @@
 
 $pageTitle = 'Registro — ByteBank';
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $usuario = strtolower(trim($_POST['username'] ?? ''));
-    if ($usuario === 'admin') {
-        header('Location: admin.php');
-        exit;
-    }
-    header('Location: client.php');
-    exit;
-}
-
 ob_start();
 ?>
 <a href="login.php" class="d-inline-flex align-items-center gap-1 small fw-bold text-secondary text-decoration-none mb-3">
@@ -29,7 +19,7 @@ ob_start();
   Solo tomará un par de minutos.
 </p>
 
-<form method="POST" action="#" class="d-flex flex-column gap-3">
+<form id="register-form" method="POST" action="#" class="d-flex flex-column gap-3">
   <div>
     <span class="bb-label">Tipo de usuario</span>
     <div class="row g-2 p-1 rounded-3" style="background-color:#e9eeea;">
@@ -136,7 +126,9 @@ ob_start();
     </div>
   </div>
 
-  <button type="submit" class="btn-bytebank w-100 mt-2">
+  <div id="register-alert" class="alert py-2 px-3 small fw-semibold mb-0 rounded-3 d-none" role="alert"></div>
+
+  <button id="register-submit-btn" type="submit" class="btn-bytebank w-100 mt-2">
     <span>Crear mi cuenta</span>
     <i class="bi bi-arrow-right"></i>
   </button>
@@ -178,6 +170,47 @@ ob_start();
 
     clientRadio?.addEventListener('change', syncRoleUI);
     adminRadio?.addEventListener('change', syncRoleUI);
+  })();
+
+  // Envío del formulario de registro hacia ApiController.php
+  (function () {
+    const form = document.getElementById('register-form');
+    const alertBox = document.getElementById('register-alert');
+    const submitBtn = document.getElementById('register-submit-btn');
+    const adminRadio = document.getElementById('role-admin');
+    if (!form || !alertBox || !submitBtn) return;
+
+    function showFeedback(msg, isSuccess) {
+      alertBox.textContent = msg;
+      alertBox.classList.remove('d-none', 'alert-danger', 'alert-success');
+      alertBox.classList.add(isSuccess ? 'alert-success' : 'alert-danger');
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const payload = {
+        username: document.getElementById('reg-username')?.value.trim() || '',
+        phone: document.getElementById('reg-phone')?.value.trim() || '',
+        password: document.getElementById('reg-password')?.value || '',
+        is_admin: Boolean(adminRadio && adminRadio.checked),
+        admin_code: document.getElementById('reg-admin-code')?.value.trim() || ''
+      };
+
+      submitBtn.disabled = true;
+      const res = await bbApi('register', payload);
+      submitBtn.disabled = false;
+
+      if (!res || !res.status) {
+        showFeedback(res?.message || 'No fue posible completar el registro.', false);
+        return;
+      }
+
+      showFeedback(res.message || 'Registro exitoso.', true);
+      setTimeout(() => {
+        window.location.href = 'login.php';
+      }, 1400);
+    });
   })();
 </script>
 <?php

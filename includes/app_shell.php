@@ -4,8 +4,8 @@ $currentScreen = $currentScreen ?? 'client';
 $isAdmin = $isAdmin ?? false;
 $headerTitle = $headerTitle ?? 'ByteBank';
 $headerSubtitle = $headerSubtitle ?? '';
-$userName = $userName ?? ($isAdmin ? 'Administrador' : 'Alonso Gaming');
-$userInitials = $userInitials ?? ($isAdmin ? 'AD' : 'MT');
+$userName = $userName ?? ($isAdmin ? 'Administrador' : 'Cliente');
+$userInitials = $userInitials ?? ($isAdmin ? 'AD' : 'CL');
 $basePath = $basePath ?? '.';
 
 $menuItems = $isAdmin
@@ -57,7 +57,7 @@ $renderNavLinks = static function () use ($menuItems, $currentScreen): void {
         <p class="fw-bold small mb-1">Tu cuenta está protegida</p>
         <p class="mb-0 text-white-50" style="font-size:0.6875rem;">Sesión activa en ByteBank</p>
       </div>
-      <a href="<?= $basePath ?>/login.php" class="bb-nav-link text-secondary">
+      <a href="<?= $basePath ?>/login.php" data-bb-logout class="bb-nav-link text-secondary">
         <i class="bi bi-box-arrow-right fs-5"></i>
         <span>Cerrar sesión</span>
       </a>
@@ -80,7 +80,7 @@ $renderNavLinks = static function () use ($menuItems, $currentScreen): void {
         <?php $renderNavLinks(); ?>
       </nav>
       <div class="pt-3 border-top">
-        <a href="<?= $basePath ?>/login.php" class="bb-nav-link text-secondary">
+        <a href="<?= $basePath ?>/login.php" data-bb-logout class="bb-nav-link text-secondary">
           <i class="bi bi-box-arrow-right fs-5"></i>
           <span>Cerrar sesión</span>
         </a>
@@ -136,3 +136,17 @@ $renderNavLinks = static function () use ($menuItems, $currentScreen): void {
     </div>
   </div>
 </div>
+
+<script>
+  (function () {
+    document.querySelectorAll('[data-bb-logout]').forEach(function (link) {
+      link.addEventListener('click', async function (e) {
+        e.preventDefault();
+        if (typeof bbApi === 'function') {
+          await bbApi('logout');
+        }
+        window.location.href = link.getAttribute('href') || 'login.php';
+      });
+    });
+  })();
+</script>

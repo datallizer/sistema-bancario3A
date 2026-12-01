@@ -2,16 +2,6 @@
 
 $pageTitle = 'Iniciar sesión — ByteBank';
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $usuario = strtolower(trim($_POST['username'] ?? ''));
-    if ($usuario === 'admin') {
-        header('Location: admin.php');
-        exit;
-    }
-    header('Location: client.php');
-    exit;
-}
-
 ob_start();
 ?>
 <p class="text-uppercase fw-bolder mb-2" style="font-size:0.75rem;letter-spacing:0.18em;color:var(--bb-green);">
@@ -24,7 +14,7 @@ ob_start();
   Ingresa tus datos para acceder a tu cuenta.
 </p>
 
-<form method="POST" action="#" class="d-flex flex-column gap-3">
+<form id="login-form" method="POST" action="#" class="d-flex flex-column gap-3">
   <div>
     <label for="login-username" class="bb-label">Usuario</label>
     <input
@@ -72,7 +62,9 @@ ob_start();
     </a>
   </div>
 
-  <button type="submit" class="btn-bytebank w-100 mt-2">
+  <div id="login-alert" class="alert alert-danger py-2 px-3 small fw-semibold mb-0 rounded-3 d-none" role="alert"></div>
+
+  <button id="login-submit-btn" type="submit" class="btn-bytebank w-100 mt-2">
     <span>Entrar a mi cuenta</span>
     <i class="bi bi-arrow-right"></i>
   </button>
@@ -90,6 +82,45 @@ ob_start();
     Regístrate aquí
   </a>
 </p>
+
+<script>
+  (function () {
+    const form = document.getElementById('login-form');
+    const alertBox = document.getElementById('login-alert');
+    const submitBtn = document.getElementById('login-submit-btn');
+    if (!form || !alertBox || !submitBtn) return;
+
+    function showError(msg) {
+      alertBox.textContent = msg;
+      alertBox.classList.remove('d-none');
+    }
+
+    function hideError() {
+      alertBox.textContent = '';
+      alertBox.classList.add('d-none');
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      hideError();
+
+      const username = document.getElementById('login-username')?.value.trim() || '';
+      const password = document.getElementById('login-password')?.value || '';
+
+      submitBtn.disabled = true;
+      const res = await bbApi('login', { username, password });
+      submitBtn.disabled = false;
+
+      if (!res || !res.status) {
+        showError(res?.message || 'No fue posible iniciar sesión.');
+        return;
+      }
+
+      const role = res.user?.role;
+      window.location.href = role === 'admin' ? 'admin.php' : 'client.php';
+    });
+  })();
+</script>
 <?php
 $authContent = ob_get_clean();
 
