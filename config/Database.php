@@ -2,9 +2,10 @@
 declare(strict_types=1);
 class Database {
 private string $host = "localhost";
-private string $db_name = "sistema_bancario";
+private int $port = 3307;
+private string $db_name = "ByteBank";
 private string $username = "root";
-private string $password = "Alejandr@119"; // Contraseña vacía por defecto en XAMPP Windows
+private string $password = ""; // Contraseña vacía por defecto en XAMPP Windows
 private ?PDO $conn = null;
 /**
 * Establece y retorna una instancia única de conexión PDO a MySQL.
@@ -12,7 +13,7 @@ private ?PDO $conn = null;
 public function getConnection(): PDO {
 if ($this->conn === null) {
 try {
-$dsn = "mysql:host={$this->host};dbname={$this->db_name};charset=utf8mb4";
+$dsn = "mysql:host={$this->host};port={$this->port};dbname={$this->db_name};charset=utf8mb4";
 $options = [
 PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
 PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,

@@ -124,11 +124,10 @@ UNION ALL
 SELECT d.created_at AS fecha, d.amount AS cantidad,
 'DEPOSITO' AS tipo_movimiento,
 u.username AS destinatario_usuario, a.account_number AS destinatario_cuenta,
-'VENTANILLA / CÓDIGO' AS origen_usuario, c.code AS origen_cuenta
+'VENTANILLA' AS origen_usuario, 'DEPÓSITO DIRECTO' AS origen_cuenta
 FROM deposits d
 INNER JOIN accounts a ON d.account_id = a.id
 INNER JOIN users u ON a.user_id = u.id
-INNER JOIN codes c ON d.code_id = c.id
 WHERE d.account_id = :acc_d
 )
 ORDER BY fecha DESC";

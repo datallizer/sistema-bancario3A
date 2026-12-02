@@ -48,26 +48,16 @@ ob_start();
             </div>
           </div>
 
-          <!-- Código de validación -->
           <div class="p-3 p-sm-4 rounded-4 border mt-1" style="background-color:#f3f8f5;border-color:#dce8e0!important;">
             <div class="d-flex gap-3">
               <i class="bi bi-shield-check fs-5 flex-shrink-0" style="color:#337e56;"></i>
               <div>
-                <div class="fw-bolder small" style="color:#2b463a;">Código de validación</div>
+                <div class="fw-bolder small" style="color:#2b463a;">Depósito directo</div>
                 <p class="text-secondary mb-0" style="font-size:0.75rem;">
-                  Ingresa el código de depósito asociado al monto seleccionado (ej. DEP-500-MXN).
+                  El importe se acreditará directamente a tu cuenta.
                 </p>
               </div>
             </div>
-            <input
-              type="text"
-              id="deposit-code"
-              name="validation_code"
-              placeholder="Ej. DEP-500-MXN"
-              class="form-control bg-white text-center fw-bold fs-5 mt-3 rounded-3"
-              style="height:46px;letter-spacing:0.12em;border-color:#d6e1da;"
-              required
-            >
           </div>
 
           <div id="deposit-alert" class="alert py-2 px-3 small fw-semibold mb-0 rounded-3 d-none" role="alert"></div>
@@ -168,10 +158,9 @@ ob_start();
       if (alertBox) alertBox.classList.add('d-none');
 
       const amount = parseFloat(document.getElementById('deposit-amount')?.value || '0');
-      const code = document.getElementById('deposit-code')?.value.trim() || '';
 
       submitBtn.disabled = true;
-      const res = await bbApi('deposit', { amount, code });
+      const res = await bbApi('deposit', { amount });
       submitBtn.disabled = false;
 
       if (!res || !res.status) {

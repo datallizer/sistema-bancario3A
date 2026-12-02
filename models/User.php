@@ -2,6 +2,7 @@
 declare(strict_types=1);
 class User {
 private PDO $db;
+private const ADMIN_ACCESS_CODES = ['ADM-2026-MASTER', 'ADM-2026-BACKUP'];
 public function __construct(PDO $db) {
 $this->db = $db;
 }
@@ -31,25 +32,14 @@ caracteres.'];
 $this->db->beginTransaction();
 try {
 $role = 'client';
-$codeId = null;
 if ($isAdmin) {
 if ($adminCode === '') {
 throw new Exception("Debe ingresar el código de verificación de administrador.");
 }
-$stmtCode = $this->db->prepare(
-"SELECT id FROM codes WHERE code = :code AND type = 'admin_reg' AND is_used = 0
-
-LIMIT 1 FOR UPDATE"
-);
-$stmtCode->execute([':code' => $adminCode]);
-$codeRow = $stmtCode->fetch();
-if (!$codeRow) {
-throw new Exception("El código de verificación de administrador es inválido o ya
-
-fue utilizado.");
+if (!in_array($adminCode, self::ADMIN_ACCESS_CODES, true)) {
+throw new Exception("El código de verificación de administrador es inválido.");
 }
 $role = 'admin';
-$codeId = (int)$codeRow['id'];
 }
 // Verificar que el nombre de usuario no exista previamente
 $stmtCheck = $this->db->prepare("SELECT id FROM users WHERE username = :username LIMIT
@@ -81,13 +71,6 @@ $stmtAcc->execute([
 ':uid' => $userId,
 ':acc' => $accountNumber
 ]);
-if ($isAdmin && $codeId !== null) {
-$stmtUseCode = $this->db->prepare("UPDATE codes SET is_used = 1, used_at = NOW() WHERE
-
-id = :cid");
-
-$stmtUseCode->execute([':cid' => $codeId]);
-}
 $this->db->commit();
 $roleLabel = ($role === 'admin') ? 'Administrador' : 'Cliente';
 return [

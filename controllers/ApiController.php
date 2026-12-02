@@ -81,8 +81,7 @@ throw new Exception("Su sesión ha expirado. Inicie sesión nuevamente.");
 }
 $res = $depositModel->makeDeposit(
 (int)$_SESSION['user']['account_id'],
-(float)($input['amount'] ?? 0),
-(string)($input['code'] ?? '')
+(float)($input['amount'] ?? 0)
 );
 echo json_encode($res);
 break;
