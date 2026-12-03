@@ -1,0 +1,463 @@
+:root {
+  --nb-bg: #ffffff;
+  --nb-surface: #f7f7f8;
+  --nb-border: #ececef;
+  --nb-black: #09090b;
+  --nb-lime: #b4f056;
+  --nb-lime-soft: #ecfccb;
+  --nb-text: #09090b;
+  --nb-muted: #71717a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--nb-bg);
+  color: var(--nb-text);
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+  margin: 0;
+}
+
+/* Marca novabank. */
+.nb-wordmark {
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: var(--nb-black);
+  text-decoration: none;
+}
+
+.nb-wordmark .nb-dot {
+  color: #9ae632;
+}
+
+/* Órbitas y círculos 100% estáticos (sin animación) */
+.nb-orbit-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nb-ring {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: none !important;
+  transition: none !important;
+}
+
+.nb-ring-light-1 {
+  width: 430px;
+  height: 430px;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.nb-ring-light-2 {
+  width: 280px;
+  height: 280px;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.nb-hub-black {
+  position: relative;
+  z-index: 2;
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  background: var(--nb-black);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 2rem;
+  letter-spacing: -0.04em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nb-lime-orbit-node {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--nb-lime);
+  box-shadow: 0 0 0 6px rgba(180, 240, 86, 0.25);
+  top: 41%;
+  right: 26%;
+  z-index: 3;
+}
+
+.nb-black-orbit-node {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--nb-black);
+  top: 19%;
+  right: 27%;
+  z-index: 3;
+}
+
+/* Panel oscuro de Login (Figma) */
+.nb-login-dark-panel {
+  background-color: #050505;
+  border-radius: 26px;
+  position: relative;
+  overflow: hidden;
+  min-height: 640px;
+}
+
+.nb-login-ring-1 {
+  width: 470px;
+  height: 470px;
+  border: 2px solid rgba(255, 255, 255, 0.07);
+  top: -45px;
+  right: -75px;
+}
+
+.nb-login-ring-2 {
+  width: 290px;
+  height: 290px;
+  border: 2px solid rgba(255, 255, 255, 0.09);
+  top: 45px;
+  right: 15px;
+}
+
+.nb-login-lime-core {
+  position: absolute;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background-color: var(--nb-lime);
+  top: 159px;
+  right: 129px;
+  pointer-events: none;
+}
+
+/* Inputs y botones estilo Figma */
+.nb-input {
+  background-color: #f4f4f5;
+  border: 1.5px solid transparent;
+  border-radius: 14px;
+  padding: 0.85rem 1rem;
+  font-size: 0.95rem;
+  color: var(--nb-black);
+}
+
+.nb-input:focus {
+  background-color: #ffffff;
+  border-color: var(--nb-black);
+  box-shadow: none;
+}
+
+.btn-nb-black {
+  background-color: var(--nb-black);
+  color: #ffffff !important;
+  border: 1.5px solid var(--nb-black);
+  border-radius: 999px;
+  padding: 0.85rem 1.75rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.btn-nb-black:hover {
+  background-color: #1f1f23;
+  border-color: #1f1f23;
+}
+
+.btn-nb-white {
+  background-color: #ffffff;
+  color: var(--nb-black) !important;
+  border: 1.5px solid #d4d4d8;
+  border-radius: 999px;
+  padding: 0.85rem 1.75rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.btn-nb-white:hover {
+  border-color: var(--nb-black);
+  background-color: #fafafa;
+}
+
+.btn-nb-soft {
+  background-color: #f4f4f5;
+  color: var(--nb-black) !important;
+  border: none;
+  border-radius: 999px;
+  padding: 0.85rem 1.5rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.btn-nb-soft:hover {
+  background-color: #e4e4e7;
+}
+
+/* Sidebar de escritorio */
+@media (min-width: 992px) {
+  .nb-sidebar {
+    width: 260px;
+    min-height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background-color: #fafafa;
+    border-right: 1px solid var(--nb-border);
+    z-index: 1020;
+  }
+
+  .nb-main {
+    margin-left: 260px;
+    min-height: 100vh;
+    background-color: #ffffff;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .nb-main {
+    padding-bottom: 5.5rem;
+  }
+}
+
+.nb-topbar {
+  border-bottom: 1px solid var(--nb-border);
+  padding: 1.25rem 2rem;
+}
+
+.nb-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.8rem 1rem;
+  border-radius: 14px;
+  color: #52525b;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.nb-nav-item:hover {
+  background-color: #f0f0f2;
+  color: var(--nb-black);
+}
+
+.nb-nav-item.active {
+  background-color: var(--nb-black);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.nb-nav-item.active i {
+  color: var(--nb-lime);
+}
+
+/* Tarjeta ayuda sidebar */
+.nb-help-box {
+  background-color: var(--nb-lime-soft);
+  border-radius: 20px;
+  padding: 1.15rem;
+}
+
+.nb-help-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background-color: var(--nb-lime);
+  color: var(--nb-black);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Superficies y tarjetas interiores */
+.nb-surface-card {
+  background-color: var(--nb-surface);
+  border-radius: 24px;
+  padding: 1.75rem;
+}
+
+.nb-outline-card {
+  background-color: #ffffff;
+  border: 1px solid var(--nb-border);
+  border-radius: 24px;
+  padding: 1.5rem;
+}
+
+.nb-hero-balance {
+  background-color: var(--nb-black);
+  color: #ffffff;
+  border-radius: 26px;
+  padding: 2rem;
+}
+
+.nb-lime-pill-badge {
+  background-color: var(--nb-lime);
+  color: var(--nb-black);
+  font-weight: 800;
+  border-radius: 12px;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.95rem;
+}
+
+.nb-insight-banner {
+  background-color: var(--nb-lime-soft);
+  border-radius: 20px;
+  padding: 1rem 1.25rem;
+  text-decoration: none;
+  color: var(--nb-black);
+}
+
+/* Acciones circulares del Dashboard */
+.nb-action-circle {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background-color: #f4f4f5;
+  color: var(--nb-black);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  border: none;
+}
+
+.nb-action-circle:hover {
+  background-color: var(--nb-lime);
+}
+
+/* Tarjeta Virtual/Física negra */
+.nb-virtual-card {
+  background-color: var(--nb-black);
+  color: #ffffff;
+  border-radius: 24px;
+  padding: 1.85rem;
+  max-width: 440px;
+  width: 100%;
+  box-shadow: 0 20px 35px rgba(0, 0, 0, 0.14);
+}
+
+/* Switch personalizado negro + lima */
+.nb-switch .form-check-input {
+  width: 3rem;
+  height: 1.65rem;
+  background-color: #d4d4d8;
+  border: none;
+  cursor: pointer;
+}
+
+.nb-switch .form-check-input:checked {
+  background-color: var(--nb-black);
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='%23b4f056'/%3e%3c/svg%3e");
+}
+
+/* Segmented tabs (Virtual/Física y Semana/Mes/Año) */
+.nb-segmented {
+  background-color: #f4f4f5;
+  border-radius: 14px;
+  padding: 4px;
+  display: inline-flex;
+}
+
+.nb-segmented-btn {
+  border: none;
+  background: transparent;
+  color: var(--nb-muted);
+  font-weight: 600;
+  font-size: 0.88rem;
+  padding: 0.5rem 1.5rem;
+  border-radius: 11px;
+}
+
+.nb-segmented-btn.active {
+  background-color: #ffffff;
+  color: var(--nb-black);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+/* Gráfica de dona CSS en Actividad */
+.nb-donut {
+  width: 155px;
+  height: 155px;
+  border-radius: 50%;
+  background: conic-gradient(
+    #09090b 0% 36%,
+    #b4f056 36% 61%,
+    #d4d4d8 61% 100%
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.nb-donut-hole {
+  width: 118px;
+  height: 118px;
+  border-radius: 50%;
+  background-color: var(--nb-surface);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Avatar Perfil MR */
+.nb-avatar-lg {
+  width: 96px;
+  height: 96px;
+  border-radius: 26px;
+  background-color: var(--nb-lime-soft);
+  color: var(--nb-black);
+  font-weight: 800;
+  font-size: 1.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.nb-verified-badge {
+  position: absolute;
+  bottom: -4px;
+  right: -4px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background-color: var(--nb-black);
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  font-size: 0.7rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Barra inferior móvil */
+.nb-mobile-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #ffffff;
+  border-top: 1px solid var(--nb-border);
+  z-index: 1030;
+}
+
+.nb-mobile-nav a {
+  color: var(--nb-muted);
+  text-decoration: none;
+  font-size: 0.72rem;
+  font-weight: 500;
+}
+
+.nb-mobile-nav a.active {
+  color: var(--nb-black);
+  font-weight: 700;
+}
