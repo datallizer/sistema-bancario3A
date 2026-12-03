@@ -3,13 +3,12 @@
 $pageTitle = 'Nueva transferencia — ByteBank';
 $headerTitle = 'Nueva transferencia';
 $headerSubtitle = 'Envía dinero de forma rápida y segura';
-$userName = 'Alonso Gaming';
-$userInitials = 'AG';
+$userName = 'Cliente';
+$userInitials = 'CL';
 
-// Datos de prueba de cuenta origen
-$originAccountMask = '•••• 7653';
-$availableBalance = 18420.50;
-$phoneEnding = '48';
+$originAccountMask = '•••• ••••';
+$availableBalance = 0.00;
+$phoneEnding = '••';
 
 $formattedBalance = '$' . number_format($availableBalance, 2, '.', ',');
 
@@ -30,22 +29,24 @@ ob_start();
           </div>
         </div>
 
-        <form method="POST" action="#" class="d-flex flex-column gap-3">
-          <div>
+        <form id="transfer-form" method="POST" action="#" class="d-flex flex-column gap-3">
+          <div class="position-relative">
             <label for="dest-account" class="bb-label">Cuenta o cliente destinatario</label>
             <div class="input-group">
               <input
                 type="text"
                 id="dest-account"
                 name="destination_account"
-                placeholder="Ingresa los 10 dígitos de la cuenta o usuario"
+                placeholder="Ingresa el número de cuenta o usuario"
                 class="form-control bb-input border-end-0"
+                autocomplete="off"
                 required
               >
               <span class="input-group-text bg-white border-start-0 rounded-end-3 text-secondary" style="border-color:#dce4df;">
                 <i class="bi bi-person"></i>
               </span>
             </div>
+            <div id="dest-suggestions" class="list-group position-absolute w-100 shadow-sm mt-1 d-none" style="z-index:20;"></div>
           </div>
 
           <div>
@@ -55,7 +56,7 @@ ob_start();
               <input
                 type="number"
                 step="0.01"
-                min="1"
+                min="0.01"
                 id="transfer-amount"
                 name="amount"
                 placeholder="0.00"
@@ -77,31 +78,9 @@ ob_start();
             >
           </div>
 
-          <!-- Código de verificación por SMS -->
-          <div class="p-3 p-sm-4 rounded-4 border mt-1" style="background-color:#f3f8f5;border-color:#dce8e0!important;">
-            <div class="d-flex gap-3">
-              <i class="bi bi-shield-check fs-5 flex-shrink-0" style="color:#337e56;"></i>
-              <div>
-                <div class="fw-bolder small" style="color:#2b463a;">Código de seguridad</div>
-                <p class="text-secondary mb-0" style="font-size:0.75rem;">
-                  Enviamos un código de 6 dígitos al teléfono terminado en •• <?= htmlspecialchars($phoneEnding, ENT_QUOTES, 'UTF-8') ?>.
-                </p>
-              </div>
-            </div>
-            <input
-              type="text"
-              name="verification_code"
-              inputmode="numeric"
-              pattern="[0-9]{6}"
-              maxlength="6"
-              placeholder="—  —  —  —  —  —"
-              class="form-control bg-white text-center fw-black fs-5 mt-3 rounded-3"
-              style="height:46px;letter-spacing:0.35em;border-color:#d6e1da;"
-              required
-            >
-          </div>
+          <div id="transfer-alert" class="alert py-2 px-3 small fw-semibold mb-0 rounded-3 d-none" role="alert"></div>
 
-          <button type="submit" class="btn-bytebank w-100 mt-2">
+          <button id="transfer-submit-btn" type="submit" class="btn-bytebank w-100 mt-2">
             <span>Confirmar transferencia</span>
             <i class="bi bi-arrow-right"></i>
           </button>
@@ -116,22 +95,149 @@ ob_start();
           Cuenta de origen
         </div>
         <div class="small text-white-50 mt-4">Cuenta ByteBank</div>
-        <div class="fw-bolder small mt-1"><?= htmlspecialchars($originAccountMask, ENT_QUOTES, 'UTF-8') ?></div>
+        <div id="origin-account-label" class="fw-bolder small mt-1"><?= htmlspecialchars($originAccountMask, ENT_QUOTES, 'UTF-8') ?></div>
         <hr class="border-white border-opacity-10 my-4">
         <div class="small text-white-50" style="font-size:0.75rem;">Saldo disponible</div>
-        <div class="fw-black fs-4 mt-1"><?= htmlspecialchars($formattedBalance, ENT_QUOTES, 'UTF-8') ?></div>
+        <div id="origin-balance-label" class="fw-black fs-4 mt-1"><?= htmlspecialchars($formattedBalance, ENT_QUOTES, 'UTF-8') ?></div>
       </div>
 
       <div class="bb-panel p-4">
         <i class="bi bi-shield-check fs-4" style="color:#31815a;"></i>
         <h3 class="fw-bolder small mt-2 mb-1" style="color:#2a4037;">Operación protegida</h3>
         <p class="text-secondary mb-0" style="font-size:0.75rem;line-height:1.5;">
-          Nunca compartas tu código. ByteBank no te lo solicitará por llamada o mensaje.
+          Verifica el usuario o número de cuenta antes de confirmar tu envío.
         </p>
       </div>
     </div>
   </div>
 </div>
+
+<script>
+  (function () {
+    const form = document.getElementById('transfer-form');
+    const alertBox = document.getElementById('transfer-alert');
+    const submitBtn = document.getElementById('transfer-submit-btn');
+    const destInput = document.getElementById('dest-account');
+    const suggestionsBox = document.getElementById('dest-suggestions');
+
+    function formatBalance(num) {
+      const n = Number(num) || 0;
+      return '$' + n.toLocaleString('en-US', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+    }
+
+    function getInitials(username) {
+      const clean = String(username || 'BB').trim();
+      const parts = clean.split(/[\s._-]+/).filter(Boolean);
+      return parts.length >= 2
+        ? (parts[0][0] + parts[1][0]).toUpperCase()
+        : clean.slice(0, 2).toUpperCase();
+    }
+
+    function showFeedback(msg, isSuccess) {
+      if (!alertBox) return;
+      alertBox.textContent = msg;
+      alertBox.classList.remove('d-none', 'alert-danger', 'alert-success');
+      alertBox.classList.add(isSuccess ? 'alert-success' : 'alert-danger');
+    }
+
+    function applyUserUI(u) {
+      const username = u.username || 'Cliente';
+      const initials = getInitials(username);
+
+      document.querySelectorAll('header .rounded-circle.fw-bolder').forEach((badge) => {
+        if (!badge.querySelector('i')) badge.textContent = initials;
+      });
+      const headerUserNameEl = document.querySelector('header .d-none.d-sm-block.lh-sm .fw-bold');
+      if (headerUserNameEl) headerUserNameEl.textContent = username;
+
+      const accEl = document.getElementById('origin-account-label');
+      if (accEl && u.account_number) accEl.textContent = u.account_number;
+
+      const balEl = document.getElementById('origin-balance-label');
+      if (balEl) balEl.textContent = formatBalance(u.balance);
+    }
+
+    async function loadSession() {
+      const res = await bbApi('session_info');
+      if (!res || !res.status || !res.user) {
+        window.location.href = 'login.php';
+        return;
+      }
+      if (res.user.role === 'admin') {
+        window.location.href = 'admin.php';
+        return;
+      }
+      applyUserUI(res.user);
+    }
+
+    // Autocompletado de destinatarios
+    let searchTimer = null;
+    destInput?.addEventListener('input', () => {
+      clearTimeout(searchTimer);
+      const q = destInput.value.trim();
+      if (!q) {
+        suggestionsBox?.classList.add('d-none');
+        if (suggestionsBox) suggestionsBox.innerHTML = '';
+        return;
+      }
+
+      searchTimer = setTimeout(async () => {
+        const res = await bbApi('search_clients', { query: q });
+        if (!suggestionsBox) return;
+        suggestionsBox.innerHTML = '';
+
+        if (res && res.status && Array.isArray(res.results) && res.results.length > 0) {
+          res.results.forEach((item) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'list-group-item list-group-item-action small py-2';
+            btn.textContent = item.username + ' — ' + item.account_number;
+            btn.addEventListener('click', () => {
+              destInput.value = item.account_number;
+              suggestionsBox.classList.add('d-none');
+            });
+            suggestionsBox.appendChild(btn);
+          });
+          suggestionsBox.classList.remove('d-none');
+        } else {
+          suggestionsBox.classList.add('d-none');
+        }
+      }, 220);
+    });
+
+    document.addEventListener('click', (e) => {
+      if (suggestionsBox && !suggestionsBox.contains(e.target) && e.target !== destInput) {
+        suggestionsBox.classList.add('d-none');
+      }
+    });
+
+    form?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (alertBox) alertBox.classList.add('d-none');
+
+      const target = destInput?.value.trim() || '';
+      const amount = parseFloat(document.getElementById('transfer-amount')?.value || '0');
+
+      submitBtn.disabled = true;
+      const res = await bbApi('transfer', { target, amount });
+      submitBtn.disabled = false;
+
+      if (!res || !res.status) {
+        showFeedback(res?.message || 'No fue posible realizar la transferencia.', false);
+        return;
+      }
+
+      showFeedback(res.message || 'Transferencia realizada.', true);
+      form.reset();
+      await loadSession();
+    });
+
+    document.addEventListener('DOMContentLoaded', loadSession);
+  })();
+</script>
 <?php
 $appContent = ob_get_clean();
 $currentScreen = 'transfer';

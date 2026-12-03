@@ -6,40 +6,10 @@ $headerSubtitle = 'Este es el resumen de tu cuenta';
 $userName = 'Alonso Gaming';
 $userInitials = 'AG';
 
-$balance = 18420.50;
-$accountNumber = '0192 8401 7653';
+$balance = 0.00;
+$accountNumber = '•••• •••• ••••';
 $clabe = '019 284 017653 992 1';
-
-$movements = [
-    [
-        'title' => 'Transferencia recibida',
-        'detail' => 'De Jocelyn Saucedo',
-        'date' => 'Hoy, 10:42',
-        'amount' => 1250.00,
-        'type' => 'in',
-    ],
-    [
-        'title' => 'Transferencia enviada',
-        'detail' => 'A Gato Azul',
-        'date' => 'Ayer, 16:20',
-        'amount' => -480.00,
-        'type' => 'out',
-    ],
-    [
-        'title' => 'Depósito a cuenta',
-        'detail' => 'Ventanilla digital',
-        'date' => '12 Jun, 09:15',
-        'amount' => 3000.00,
-        'type' => 'in',
-    ],
-    [
-        'title' => 'Transferencia enviada',
-        'detail' => 'A Eliza Beth',
-        'date' => '10 Jun, 13:08',
-        'amount' => -875.50,
-        'type' => 'out',
-    ],
-];
+$movements = [];
 
 $formattedBalance = '$' . number_format($balance, 2, '.', ',');
 
@@ -65,7 +35,7 @@ ob_start();
         <?= htmlspecialchars($formattedBalance, ENT_QUOTES, 'UTF-8') ?>
       </p>
 
-      <p class="small text-white-50 mb-4">
+      <p id="client-account-label" class="small text-white-50 mb-4">
         Cuenta ByteBank • <?= htmlspecialchars($accountNumber, ENT_QUOTES, 'UTF-8') ?>
       </p>
 
@@ -81,7 +51,7 @@ ob_start();
       </div>
     </div>
 
-    <!-- CLABE en escritorio -->  
+    <!-- CLABE en escritorio -->
     <div class="position-absolute bottom-0 end-0 p-4 p-sm-5 text-end d-none d-md-block">
       <div class="text-uppercase text-white-50" style="font-size:0.625rem;letter-spacing:0.15em;">
         CLABE interbancaria
@@ -106,7 +76,9 @@ ob_start();
             <i class="bi bi-arrow-right"></i>
           </a>
         </div>
-        <?php require __DIR__ . '/includes/movement_list.php'; ?>
+        <div id="client-movements-container">
+          <?php require __DIR__ . '/includes/movement_list.php'; ?>
+        </div>
       </section>
     </div>
 
@@ -166,16 +138,153 @@ ob_start();
     const el = document.getElementById('balance-value');
     if (!btn || !el) return;
 
-    const realValue = el.getAttribute('data-real-balance') || '$0.00';
     let hidden = false;
 
     btn.addEventListener('click', () => {
       hidden = !hidden;
+      const realValue = el.getAttribute('data-real-balance') || '$0.00';
       el.textContent = hidden ? '••••••••' : realValue;
       const icon = btn.querySelector('i');
       if (icon) {
         icon.classList.toggle('bi-eye', !hidden);
         icon.classList.toggle('bi-eye-slash', hidden);
+      }
+    });
+  })();
+
+  // Carga datos reales de sesión y últimos movimientos desde ApiController.php
+  (function () {
+    function escapeHtml(str) {
+  return String(str ?? '').replace(/[&<>"']/g, (m) => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#039;'
+  }[m]));
+}
+
+    function formatMoney(num) {
+      const n = Number(num) || 0;
+      const sign = n > 0 ? '+' : (n < 0 ? '-' : '');
+      return sign + '$' + Math.abs(n).toLocaleString('en-US', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+    }
+
+    function formatBalance(num) {
+      const n = Number(num) || 0;
+      return '$' + n.toLocaleString('en-US', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+    }
+
+    function getInitials(username) {
+      const clean = String(username || 'BB').trim();
+      if (!clean) return 'BB';
+      const parts = clean.split(/[\s._-]+/).filter(Boolean);
+      return parts.length >= 2
+        ? (parts[0][0] + parts[1][0]).toUpperCase()
+        : clean.slice(0, 2).toUpperCase();
+    }
+
+    function renderMovements(list) {
+      const container = document.getElementById('client-movements-container');
+      if (!container) return;
+
+      const recent = Array.isArray(list) ? list.slice(0, 4) : [];
+      if (recent.length === 0) {
+        container.innerHTML = '<div class="p-4 text-center text-secondary small">No hay movimientos registrados para mostrar.</div>';
+        return;
+      }
+
+      const rows = recent.map((m) => {
+        const tipo = String(m.tipo_movimiento || '').toUpperCase();
+        const isOut = tipo === 'ENVIADA';
+        const rawAmt = Number(m.cantidad) || 0;
+        const signedAmt = isOut ? -Math.abs(rawAmt) : Math.abs(rawAmt);
+        const isPositive = !isOut && signedAmt >= 0;
+
+        let title = 'Movimiento';
+        let detail = '';
+        if (tipo === 'ENVIADA') {
+          title = 'Transferencia enviada';
+          detail = ('A ' + (m.destinatario_usuario || '')).trim();
+        } else if (tipo === 'RECIBIDA') {
+          title = 'Transferencia recibida';
+          detail = ('De ' + (m.origen_usuario || '')).trim();
+        } else if (tipo === 'DEPOSITO') {
+          title = 'Depósito a cuenta';
+          detail = m.origen_usuario || 'Ventanilla / Código';
+        }
+
+        const iconClass = isPositive ? 'bi-box-arrow-in-down bb-icon-in' : 'bi-arrow-left-right bb-icon-out';
+        const iconName = isPositive ? 'bi-box-arrow-in-down' : 'bi-arrow-left-right';
+        const amountColor = isPositive ? 'text-success' : 'text-dark';
+        const datePart = m.fecha ? ` · ${m.fecha}` : '';
+
+        return `
+  <div class="list-group-item px-0 py-3 d-flex align-items-center gap-3 border-light">
+    <span class="d-inline-flex align-items-center justify-content-center rounded-3 flex-shrink-0 ${iconClass}" style="width:40px;height:40px;">
+      <i class="bi ${iconName}"></i>
+    </span>
+    <div class="flex-grow-1 min-w-0">
+      <div class="fw-bold small text-truncate" style="color:#2c3e37;">${escapeHtml(title)}</div>
+      <div class="text-secondary text-truncate" style="font-size:0.6875rem;">
+        ${escapeHtml(detail)}${escapeHtml(datePart)}
+      </div>
+    </div>
+    <div class="fw-bolder small text-nowrap ${amountColor}">${escapeHtml(formatMoney(signedAmt))}</div>
+  </div>
+`;
+      }).join('');
+
+      container.innerHTML = `<div class="list-group list-group-flush px-3 px-sm-4">${rows}</div>`;
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      const sessionRes = await bbApi('session_info');
+      if (!sessionRes || !sessionRes.status || !sessionRes.user) {
+        window.location.href = 'login.php';
+        return;
+      }
+
+      const u = sessionRes.user;
+      if (u.role === 'admin') {
+        window.location.href = 'admin.php';
+        return;
+      }
+
+      const username = u.username || 'Cliente';
+      const initials = getInitials(username);
+      const formattedBal = formatBalance(u.balance);
+
+      const headerTitleEl = document.querySelector('header h1');
+      if (headerTitleEl) headerTitleEl.textContent = `Buenos días, ${username}`;
+
+      document.querySelectorAll('header .rounded-circle.fw-bolder').forEach((badge) => {
+        if (!badge.querySelector('i')) badge.textContent = initials;
+      });
+
+      const headerUserNameEl = document.querySelector('header .d-none.d-sm-block.lh-sm .fw-bold');
+      if (headerUserNameEl) headerUserNameEl.textContent = username;
+
+      const balanceEl = document.getElementById('balance-value');
+      if (balanceEl) {
+        balanceEl.setAttribute('data-real-balance', formattedBal);
+        balanceEl.textContent = formattedBal;
+      }
+
+      const accLabel = document.getElementById('client-account-label');
+      if (accLabel && u.account_number) {
+        accLabel.textContent = `Cuenta ByteBank • ${u.account_number}`;
+      }
+
+      const movRes = await bbApi('movements');
+      if (movRes && movRes.status) {
+        renderMovements(movRes.movements || []);
       }
     });
   })();
