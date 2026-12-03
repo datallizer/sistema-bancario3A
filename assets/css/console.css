@@ -1,0 +1,150 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    background-color: #e2e8f0;
+    color: #0f172a;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 14px;
+    padding: 24px;
+}
+
+.console-wrapper {
+    max-width: 820px;
+    margin: 0 auto;
+    background-color: #ffffff;
+    border: 2px solid #0f2942;
+}
+
+.console-header {
+    background-color: #0f2942;
+    color: #ffffff;
+    padding: 12px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: bold;
+}
+
+.view-section {
+    display: none;
+    padding: 20px;
+}
+
+.view-section.active {
+    display: block;
+}
+
+h2 {
+    font-size: 16px;
+    border-bottom: 1px solid #94a3b8;
+    padding-bottom: 6px;
+    margin-bottom: 14px;
+    color: #0f2942;
+}
+
+h3 {
+    font-size: 14px;
+    margin: 14px 0 8px 0;
+    color: #0f2942;
+}
+
+.form-group {
+    margin-bottom: 12px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+
+input[type="text"], input[type="password"], input[type="number"] {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #475569;
+    font-family: 'Consolas', monospace;
+    font-size: 14px;
+    background-color: #f8fafc;
+}
+
+button {
+    background-color: #0f2942;
+    color: #ffffff;
+    border: 1px solid #0f2942;
+    padding: 8px 16px;
+    font-family: 'Consolas', monospace;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-right: 6px;
+    margin-top: 4px;
+}
+
+button.btn-secondary {
+    background-color: #ffffff;
+    color: #0f2942;
+}
+
+.summary-box {
+    border: 1px solid #94a3b8;
+    background-color: #f8fafc;
+    padding: 12px 14px;
+    margin-bottom: 16px;
+}
+
+.summary-box div { margin-bottom: 4px; }
+
+.alert-box {
+    display: none;
+    padding: 10px 14px;
+    margin-bottom: 6px;
+    border: 1px solid #0f2942;
+    background-color: #f1f5f9;
+    font-weight: bold;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+th, td {
+    border: 1px solid #94a3b8;
+    padding: 8px 10px;
+    text-align: left;
+}
+
+th {
+    background-color: #0f2942;
+    color: #ffffff;
+}
+
+.autocomplete-list {
+    border: 1px solid #475569;
+    border-top: none;
+    background-color: #ffffff;
+    max-height: 160px;
+    overflow-y: auto;
+}
+
+.autocomplete-item {
+    padding: 7px 10px;
+    border-bottom: 1px solid #e2e8f0;
+    cursor: pointer;
+}
+
+.autocomplete-item:hover { background-color: #e2e8f0; }
+
+.hidden { display: none !important; }
+
+
+/* Ajustes de presentación para conservar la consola bancaria en pantallas pequeñas. */
+@media (max-width: 600px) {
+    body { padding: 10px; }
+    .console-wrapper { width: 100%; }
+    .console-header { gap: 10px; flex-wrap: wrap; }
+    .view-section { padding: 14px; }
+    table { display: block; overflow-x: auto; white-space: nowrap; }
+    button { max-width: 100%; }
+}
