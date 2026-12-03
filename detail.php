@@ -114,7 +114,7 @@ ob_start();
     <div>
       <h3 class="fw-bolder small mb-1" style="color:#713e32;">Eliminar cliente</h3>
       <p id="detail-delete-note" class="mb-0" style="font-size:0.75rem;color:#95685d;">
-        La eliminación de clientes aún no está habilitada en la API actual.
+        Solo se pueden eliminar clientes con saldo cero.
       </p>
     </div>
 
@@ -125,6 +125,7 @@ ob_start();
         value="1"
         class="btn btn-sm px-3 py-2 fw-bolder rounded-3 d-inline-flex align-items-center gap-2"
         style="border:1px solid #d98973;color:#a14d38;"
+        disabled
       >
         <i class="bi bi-trash"></i>
         <span>Eliminar cliente</span>
@@ -138,6 +139,7 @@ ob_start();
     const alertBox = document.getElementById('detail-alert');
     const movementsContainer = document.getElementById('detail-movements-container');
     const deleteForm = document.getElementById('delete-client-form');
+    const deleteButton = deleteForm.querySelector('button');
 
     function showError(msg) {
       if (!alertBox) return;
@@ -207,6 +209,7 @@ ob_start();
       if (accEl) accEl.textContent = client.account_number || '—';
       if (balEl) balEl.textContent = formatBalance(client.balance);
       if (phoneEl) phoneEl.textContent = client.phone || '—';
+      deleteButton.disabled = Number(client.balance) !== 0;
     }
 
     function renderMovements(list) {
@@ -264,7 +267,9 @@ ob_start();
 
     deleteForm?.addEventListener('submit', function (e) {
       e.preventDefault();
-      showError('La acción para eliminar clientes aún no está disponible en ApiController.php.');
+      if (deleteButton.disabled || !confirm('¿Eliminar al cliente y sus movimientos?')) return;
+      bbApi('admin_delete_client', { user_id: new URLSearchParams(location.search).get('id') })
+        .then(r => r && r.status ? location.href = 'admin.php' : showError(r?.message || 'No se pudo eliminar.'));
     });
 
     document.addEventListener('DOMContentLoaded', async function () {

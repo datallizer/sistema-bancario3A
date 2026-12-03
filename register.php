@@ -198,6 +198,7 @@ ob_start();
       };
 
       submitBtn.disabled = true;
+      // Llama al mismo puente frontend-backend que usa el inicio de sesión.
       const res = await bbApi('register', payload);
       submitBtn.disabled = false;
 

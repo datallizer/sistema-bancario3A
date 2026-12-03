@@ -108,6 +108,7 @@ ob_start();
       const password = document.getElementById('login-password')?.value || '';
 
       submitBtn.disabled = true;
+      // Llama a bbApi() de includes/scripts.php; el backend procesa "login".
       const res = await bbApi('login', { username, password });
       submitBtn.disabled = false;
 

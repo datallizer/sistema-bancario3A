@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+// Punto de entrada de las peticiones del frontend; la sesión identifica al usuario.
 session_start();
 header('Content-Type: application/json; charset=utf-8');
 require_once __DIR__ . '/../config/Database.php';
@@ -8,6 +9,7 @@ require_once __DIR__ . '/../models/Account.php';
 require_once __DIR__ . '/../models/Deposit.php';
 require_once __DIR__ . '/../models/Transfer.php';
 try {
+// Conecta a MySQL y entrega la conexión PDO a los modelos que ejecutan las consultas.
 $database = new Database();
 $db = $database->getConnection();
 $userModel = new User($db);
@@ -16,6 +18,7 @@ $depositModel = new Deposit($db);
 $transferModel = new Transfer($db);
 $rawInput = file_get_contents('php://input');
 $input = json_decode($rawInput, true) ?? [];
+// El parámetro action decide qué operación debe ejecutar el backend.
 $action = $_GET['action'] ?? ($input['action'] ?? '');
 switch ($action) {
 case 'register':
@@ -112,11 +115,29 @@ throw new Exception("Cliente no encontrado.");
 $movements = $transferModel->getAccountMovements((int)$clientInfo['account_id']);
 echo json_encode(['status' => true, 'client' => $clientInfo, 'movements' => $movements]);
 break;
+case 'admin_delete_client':
+if (!isset($_SESSION['user']) || $_SESSION['user']['role'] !== 'admin') throw new Exception("Acceso denegado.");
+$db->beginTransaction();
+$clientUserId = (int)($input['user_id'] ?? 0);
+$stmt = $db->prepare("SELECT a.id, a.balance FROM accounts a JOIN users u ON u.id=a.user_id WHERE u.id=? AND u.role='client' FOR UPDATE");
+$stmt->execute([$clientUserId]);
+$client = $stmt->fetch();
+if (!$client) throw new Exception("Cliente no encontrado.");
+if ((float)$client['balance'] != 0) throw new Exception('El saldo debe ser $0.00.');
+$accountId = (int)$client['id'];
+$db->prepare("DELETE FROM transfers WHERE sender_account_id=? OR receiver_account_id=?")->execute([$accountId, $accountId]);
+$db->prepare("DELETE FROM deposits WHERE account_id=?")->execute([$accountId]);
+$db->prepare("DELETE FROM accounts WHERE id=?")->execute([$accountId]);
+$db->prepare("DELETE FROM users WHERE id=?")->execute([$clientUserId]);
+$db->commit();
+echo json_encode(['status' => true, 'message' => 'Cliente eliminado.']);
+break;
 default:
 echo json_encode(['status' => false, 'message' => 'Acción API no válida.']);
 break;
 }
 } catch (Exception $e) {
+if (isset($db) && $db->inTransaction()) $db->rollBack();
 echo json_encode(['status' => false, 'message' => $e->getMessage()]);
 }
 ?>
