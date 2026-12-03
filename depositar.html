@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BestBank$ | Depositar</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar-bank offcanvas-lg offcanvas-start" tabindex="-1" id="appSidebar" aria-label="Menú lateral">
+      <div class="d-flex align-items-center justify-content-between mb-4 px-1">
+        <a href="inicio.html" class="brand-logo text-white">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span>BestBank<em>$</em></span>
+        </a>
+        <button type="button" class="btn-close btn-close-white d-lg-none" data-bs-dismiss="offcanvas" data-bs-target="#appSidebar" aria-label="Cerrar menú"></button>
+      </div>
+
+      <a id="sidebarProfileLink" href="inicio.html" class="sidebar-profile text-decoration-none mb-4">
+        <span class="avatar-circle" data-user-initials>BB</span>
+        <div class="min-width-0">
+          <div class="sidebar-profile-name text-truncate" data-user-name>Cargando...</div>
+          <div class="sidebar-profile-role" data-user-role>Cuenta personal</div>
+        </div>
+      </a>
+
+      <nav class="d-flex flex-column gap-1" aria-label="Navegación principal">
+        <span class="sidebar-nav-caption">Menú principal</span>
+        <a href="inicio.html" class="sidebar-nav-link" data-page="inicio" data-role-only="client">
+          <span>Inicio</span>
+        </a>
+        <a href="movimientos.html" class="sidebar-nav-link" data-page="movimientos" data-role-only="client">
+          <span>Movimientos</span>
+        </a>
+        <a href="transferir.html" class="sidebar-nav-link" data-page="transferir" data-role-only="client">
+          <span>Transferir</span>
+        </a>
+        <a href="depositar.html" class="sidebar-nav-link" data-page="depositar" data-role-only="client">
+          <span>Depositar</span>
+        </a>
+        <a href="clientes.html" class="sidebar-nav-link d-none" data-page="clientes" data-role-only="admin">
+          <span>Clientes</span>
+          <span class="admin-pill">Admin</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button type="button" id="btnLogout" class="sidebar-nav-link">
+          <span>Cerrar sesión</span>
+        </button>
+        <div class="secure-chip">
+          <span class="secure-chip-icon" aria-hidden="true">✓</span>
+          <div>
+            <strong>Sesión protegida</strong>
+            <small>Validación SMS por operación</small>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-workspace">
+      <header class="topbar-bank sticky-top">
+        <div class="container-fluid px-3 px-lg-4 py-3 d-flex align-items-center justify-content-between gap-3">
+          <div class="d-flex align-items-center gap-3">
+            <button class="btn btn-bank-outline d-lg-none px-2 py-1" type="button" data-bs-toggle="offcanvas" data-bs-target="#appSidebar" aria-controls="appSidebar" aria-label="Abrir menú">
+              ☰
+            </button>
+            <div>
+              <span class="section-kicker d-block">BestBank$</span>
+              <h1>Depositar dinero</h1>
+            </div>
+          </div>
+
+          <div class="d-flex align-items-center gap-3">
+            <span id="topbarDate" class="date-chip d-none d-sm-inline"></span>
+            <span class="avatar-circle avatar-sm" data-user-initials>BB</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="container-fluid px-3 px-lg-4 py-4 flex-grow-1">
+        <div class="row g-4 justify-content-center">
+          <section class="col-12 col-lg-7" aria-label="Formulario de depósito">
+            <div class="bank-card p-4">
+              <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+                <div>
+                  <span class="section-kicker d-block">Agregar fondos</span>
+                  <h2 class="h3 fw-semibold mb-1">Nuevo depósito</h2>
+                  <p class="text-muted-bank small mb-0">
+                    El monto se acreditará a tu cuenta después de verificar el código de validación.
+                  </p>
+                </div>
+                <div class="text-lg-end">
+                  <small class="text-muted-bank d-block">Saldo actual</small>
+                  <strong id="depositCurrentBalance" class="fs-5">$0.00 MXN</strong>
+                </div>
+              </div>
+
+              <div id="depositAlert" aria-live="polite"></div>
+              <div id="depositSmsBanner" aria-live="polite"></div>
+
+              <div class="recipient-preview-box mb-4">
+                <span class="avatar-soft tone-navy fw-bold">#</span>
+                <div class="flex-grow-1">
+                  <strong class="d-block small">Cuenta de destino</strong>
+                  <span id="depositAccountDisplay" class="small text-muted-bank">0000 0000 0000</span>
+                </div>
+                <span class="badge text-bg-light border">Principal</span>
+              </div>
+
+              <form id="depositForm" novalidate>
+                <div class="mb-3">
+                  <label for="depositAmount" class="form-label">Cantidad a ingresar</label>
+                  <div class="input-group has-validation">
+                    <span class="input-group-text">$</span>
+                    <input
+                      type="number"
+                      step="0.01"
+                      min="0.01"
+                      inputmode="decimal"
+                      class="form-control money-field"
+                      id="depositAmount"
+                      name="amount"
+                      placeholder="0.00"
+                      required
+                    >
+                    <span class="input-group-text">MXN</span>
+                    <div class="invalid-feedback">Ingresa una cantidad válida mayor a $0.00 MXN.</div>
+                  </div>
+                </div>
+
+                <div class="mb-4">
+                  <label for="depositCode" class="form-label">Código de validación (SMS o ventanilla)</label>
+                  <div class="row g-2">
+                    <div class="col-12 col-sm-7">
+                      <input
+                        type="text"
+                        class="form-control"
+                        id="depositCode"
+                        name="code"
+                        maxlength="32"
+                        placeholder="Ej. 482910"
+                        required
+                      >
+                      <div class="invalid-feedback">Ingresa el código de validación para continuar.</div>
+                    </div>
+                    <div class="col-12 col-sm-5 d-grid">
+                      <button type="button" id="btnSendDepositSms" class="btn btn-bank-outline">
+                        Enviar código SMS
+                      </button>
+                    </div>
+                  </div>
+                  <div class="form-text">
+                    Solicita un código SMS para el monto ingresado o introduce un código de depósito previamente emitido.
+                  </div>
+                </div>
+
+                <button type="submit" id="btnSubmitDeposit" class="btn btn-bank-primary w-100 py-2">
+                  Confirmar depósito
+                </button>
+              </form>
+            </div>
+          </section>
+
+          <aside class="col-12 col-lg-4" aria-label="Resumen del depósito">
+            <div class="bank-card p-4">
+              <span class="section-kicker d-block">Resumen</span>
+              <h3 class="h4 fw-semibold mb-4">Detalle de operación</h3>
+
+              <div class="summary-list-row">
+                <span class="text-muted-bank">Importe a depositar</span>
+                <strong id="summaryDepositAmount">$0.00 MXN</strong>
+              </div>
+              <div class="summary-list-row">
+                <span class="text-muted-bank">Comisión</span>
+                <strong>$0.00 MXN</strong>
+              </div>
+              <div class="summary-list-row summary-total">
+                <span>Total a acreditar</span>
+                <strong id="summaryDepositTotal">$0.00 MXN</strong>
+              </div>
+              <div class="summary-list-row border-0 pt-2">
+                <span class="text-muted-bank">Nuevo saldo estimado</span>
+                <strong id="summaryDepositNewBalance" class="amount-positive">$0.00 MXN</strong>
+              </div>
+
+              <div class="mt-4 pt-3 border-top small text-muted-bank">
+                Operación validada por BestSecure mediante código de un solo uso.
+              </div>
+            </div>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div class="modal fade" id="confirmDepositModal" tabindex="-1" aria-labelledby="confirmDepositModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content bank-modal-content p-2">
+        <div class="modal-header border-0 pb-0">
+          <h2 class="modal-title h4 fw-semibold" id="confirmDepositModalLabel">Confirmar depósito</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <p class="text-muted-bank small mb-3">
+            Verifica que el monto y el código de validación coincidan antes de acreditar el saldo.
+          </p>
+          <div class="bank-card p-3">
+            <div class="summary-list-row">
+              <span class="text-muted-bank">Cuenta destino</span>
+              <strong id="modalDepositAccount">—</strong>
+            </div>
+            <div class="summary-list-row">
+              <span class="text-muted-bank">Código ingresado</span>
+              <strong id="modalDepositCode">—</strong>
+            </div>
+            <div class="summary-list-row summary-total">
+              <span>Monto a acreditar</span>
+              <strong id="modalDepositAmount" class="amount-positive">$0.00 MXN</strong>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer border-0 pt-0">
+          <button type="button" class="btn btn-bank-outline" data-bs-dismiss="modal">Cancelar</button>
+          <button type="button" id="btnConfirmDepositModal" class="btn btn-bank-primary">Acreditar depósito</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/depositar.js"></script>
+</body>
+</html>

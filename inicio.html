@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BestBank$ | Mi cuenta</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar-bank offcanvas-lg offcanvas-start" tabindex="-1" id="appSidebar" aria-label="Menú lateral">
+      <div class="d-flex align-items-center justify-content-between mb-4 px-1">
+        <a href="inicio.html" class="brand-logo text-white">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span>BestBank<em>$</em></span>
+        </a>
+        <button type="button" class="btn-close btn-close-white d-lg-none" data-bs-dismiss="offcanvas" data-bs-target="#appSidebar" aria-label="Cerrar menú"></button>
+      </div>
+
+      <a id="sidebarProfileLink" href="inicio.html" class="sidebar-profile text-decoration-none mb-4">
+        <span class="avatar-circle" data-user-initials>BB</span>
+        <div class="min-width-0">
+          <div class="sidebar-profile-name text-truncate" data-user-name>Cargando...</div>
+          <div class="sidebar-profile-role" data-user-role>Cuenta personal</div>
+        </div>
+      </a>
+
+      <nav class="d-flex flex-column gap-1" aria-label="Navegación principal">
+        <span class="sidebar-nav-caption">Menú principal</span>
+        <a href="inicio.html" class="sidebar-nav-link" data-page="inicio" data-role-only="client">
+          <span>Inicio</span>
+        </a>
+        <a href="movimientos.html" class="sidebar-nav-link" data-page="movimientos" data-role-only="client">
+          <span>Movimientos</span>
+        </a>
+        <a href="transferir.html" class="sidebar-nav-link" data-page="transferir" data-role-only="client">
+          <span>Transferir</span>
+        </a>
+        <a href="depositar.html" class="sidebar-nav-link" data-page="depositar" data-role-only="client">
+          <span>Depositar</span>
+        </a>
+        <a href="clientes.html" class="sidebar-nav-link d-none" data-page="clientes" data-role-only="admin">
+          <span>Clientes</span>
+          <span class="admin-pill">Admin</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button type="button" id="btnLogout" class="sidebar-nav-link">
+          <span>Cerrar sesión</span>
+        </button>
+        <div class="secure-chip">
+          <span class="secure-chip-icon" aria-hidden="true">✓</span>
+          <div>
+            <strong>Sesión protegida</strong>
+            <small>Conexión segura BestSecure</small>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-workspace">
+      <header class="topbar-bank sticky-top">
+        <div class="container-fluid px-3 px-lg-4 py-3 d-flex align-items-center justify-content-between gap-3">
+          <div class="d-flex align-items-center gap-3">
+            <button class="btn btn-bank-outline d-lg-none px-2 py-1" type="button" data-bs-toggle="offcanvas" data-bs-target="#appSidebar" aria-controls="appSidebar" aria-label="Abrir menú">
+              ☰
+            </button>
+            <div>
+              <span class="section-kicker d-block">Panel de cliente</span>
+              <h1 id="dashboardGreeting">Mi cuenta</h1>
+            </div>
+          </div>
+
+          <div class="d-flex align-items-center gap-3">
+            <span id="topbarDate" class="date-chip d-none d-sm-inline"></span>
+            <span class="avatar-circle avatar-sm" data-user-initials>BB</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="container-fluid px-3 px-lg-4 py-4 flex-grow-1">
+        <div id="dashboardAlert" aria-live="polite"></div>
+
+        <div class="row g-4">
+          <section class="col-12 col-xl-7" aria-label="Resumen de cuenta">
+            <div class="balance-card p-4 h-100 d-flex flex-column justify-content-between">
+              <div>
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+                  <span class="small text-white-50 fw-semibold text-uppercase">Saldo actual disponible</span>
+                  <button
+                    type="button"
+                    id="btnToggleBalance"
+                    class="btn btn-sm btn-outline-light"
+                    aria-pressed="false"
+                  >Ocultar saldo</button>
+                </div>
+
+                <div class="d-flex align-items-baseline gap-2 mb-3">
+                  <span id="balanceValue" class="balance-figure">$0.00</span>
+                  <span class="small text-white-50 fw-semibold">MXN</span>
+                </div>
+
+                <div class="d-flex flex-wrap align-items-center gap-2">
+                  <span class="account-pill">
+                    <span class="text-white-50">Cuenta:</span>
+                    <strong id="accountNumberValue">0000 0000 0000</strong>
+                  </span>
+                  <button type="button" id="btnCopyAccount" class="btn btn-sm btn-outline-light">
+                    Copiar cuenta
+                  </button>
+                </div>
+              </div>
+
+              <div class="row g-3 mt-4 pt-3 balance-divider">
+                <div class="col-6">
+                  <span class="d-block small text-white-50">Ingresos este mes</span>
+                  <strong id="incomeMonthValue" class="fs-6">$0.00 MXN</strong>
+                </div>
+                <div class="col-6">
+                  <span class="d-block small text-white-50">Salidas este mes</span>
+                  <strong id="expenseMonthValue" class="fs-6 text-gold-light">$0.00 MXN</strong>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="col-12 col-xl-5" aria-label="Accesos rápidos">
+            <div class="bank-card p-4 h-100">
+              <span class="section-kicker d-block mb-1">Operaciones</span>
+              <h2 class="h4 fw-semibold mb-3">¿Qué deseas hacer hoy?</h2>
+
+              <div class="row g-3">
+                <div class="col-12 col-sm-6 col-xl-12">
+                  <a href="transferir.html" class="quick-action-link">
+                    <span class="quick-icon-box tone-navy fw-bold">⇄</span>
+                    <div class="flex-grow-1 min-width-0">
+                      <strong class="d-block">Transferir dinero</strong>
+                      <small class="text-muted-bank d-block">Envía saldo a otro cliente con validación SMS</small>
+                    </div>
+                    <span aria-hidden="true">›</span>
+                  </a>
+                </div>
+
+                <div class="col-12 col-sm-6 col-xl-12">
+                  <a href="depositar.html" class="quick-action-link">
+                    <span class="quick-icon-box tone-green fw-bold">+</span>
+                    <div class="flex-grow-1 min-width-0">
+                      <strong class="d-block">Depositar dinero</strong>
+                      <small class="text-muted-bank d-block">Acredita fondos mediante código de validación</small>
+                    </div>
+                    <span aria-hidden="true">›</span>
+                  </a>
+                </div>
+
+                <div class="col-12">
+                  <a href="movimientos.html" class="quick-action-link">
+                    <span class="quick-icon-box tone-amber fw-bold">≡</span>
+                    <div class="flex-grow-1 min-width-0">
+                      <strong class="d-block">Consultar movimientos</strong>
+                      <small class="text-muted-bank d-block">Revisa depósitos y transferencias realizadas</small>
+                    </div>
+                    <span aria-hidden="true">›</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="col-12 col-lg-8" aria-label="Actividad reciente">
+            <div class="bank-card p-4 h-100">
+              <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+                <div>
+                  <span class="section-kicker d-block">Actividad reciente</span>
+                  <h2 class="h4 fw-semibold mb-0">Últimos movimientos</h2>
+                </div>
+                <a href="movimientos.html" class="btn btn-sm btn-bank-outline">Ver historial completo</a>
+              </div>
+
+              <ul id="recentMovementsList" class="list-group list-group-flush"></ul>
+
+              <div id="recentMovementsEmpty" class="text-center py-4 text-muted-bank d-none">
+                Aún no tienes movimientos registrados en tu cuenta.
+              </div>
+            </div>
+          </section>
+
+          <section class="col-12 col-lg-4" aria-label="Resumen mensual">
+            <div class="bank-card p-4 h-100 d-flex flex-column justify-content-between">
+              <div>
+                <span class="section-kicker d-block">Resumen del mes</span>
+                <h2 class="h4 fw-semibold mb-3">Balance de actividad</h2>
+                <p class="small text-muted-bank mb-4">
+                  Cálculo dinámico basado en tus depósitos y transferencias registradas en la plataforma.
+                </p>
+
+                <div class="summary-list-row">
+                  <span class="text-muted-bank">Movimientos totales</span>
+                  <strong id="totalMovCount">0</strong>
+                </div>
+                <div class="summary-list-row summary-total">
+                  <span>Flujo neto del mes</span>
+                  <strong id="netBalanceMonth">$0.00 MXN</strong>
+                </div>
+              </div>
+
+              <div class="mt-4 pt-3 border-top small text-muted-bank">
+                Todas las operaciones se actualizan en tiempo real sin recargar la página.
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/inicio.js"></script>
+</body>
+</html>

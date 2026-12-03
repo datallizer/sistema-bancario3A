@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BestBank$ | Detalle del cliente</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar-bank offcanvas-lg offcanvas-start" tabindex="-1" id="appSidebar" aria-label="Menú lateral">
+      <div class="d-flex align-items-center justify-content-between mb-4 px-1">
+        <a href="clientes.html" class="brand-logo text-white">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span>BestBank<em>$</em></span>
+        </a>
+        <button type="button" class="btn-close btn-close-white d-lg-none" data-bs-dismiss="offcanvas" data-bs-target="#appSidebar" aria-label="Cerrar menú"></button>
+      </div>
+
+      <a id="sidebarProfileLink" href="clientes.html" class="sidebar-profile text-decoration-none mb-4">
+        <span class="avatar-circle" data-user-initials>AD</span>
+        <div class="min-width-0">
+          <div class="sidebar-profile-name text-truncate" data-user-name>Cargando...</div>
+          <div class="sidebar-profile-role" data-user-role>Administrador</div>
+        </div>
+      </a>
+
+      <nav class="d-flex flex-column gap-1" aria-label="Navegación principal">
+        <span class="sidebar-nav-caption">Administración</span>
+        <a href="inicio.html" class="sidebar-nav-link d-none" data-page="inicio" data-role-only="client">
+          <span>Inicio</span>
+        </a>
+        <a href="movimientos.html" class="sidebar-nav-link d-none" data-page="movimientos" data-role-only="client">
+          <span>Movimientos</span>
+        </a>
+        <a href="transferir.html" class="sidebar-nav-link d-none" data-page="transferir" data-role-only="client">
+          <span>Transferir</span>
+        </a>
+        <a href="depositar.html" class="sidebar-nav-link d-none" data-page="depositar" data-role-only="client">
+          <span>Depositar</span>
+        </a>
+        <a href="clientes.html" class="sidebar-nav-link" data-page="clientes" data-role-only="admin">
+          <span>Clientes</span>
+          <span class="admin-pill">Admin</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button type="button" id="btnLogout" class="sidebar-nav-link">
+          <span>Cerrar sesión</span>
+        </button>
+        <div class="secure-chip">
+          <span class="secure-chip-icon" aria-hidden="true">✓</span>
+          <div>
+            <strong>Sesión protegida</strong>
+            <small>Auditoría de cliente</small>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-workspace">
+      <header class="topbar-bank sticky-top">
+        <div class="container-fluid px-3 px-lg-4 py-3 d-flex align-items-center justify-content-between gap-3">
+          <div class="d-flex align-items-center gap-3">
+            <button class="btn btn-bank-outline d-lg-none px-2 py-1" type="button" data-bs-toggle="offcanvas" data-bs-target="#appSidebar" aria-controls="appSidebar" aria-label="Abrir menú">
+              ☰
+            </button>
+            <div>
+              <span class="section-kicker d-block">Administración</span>
+              <h1>Detalle del cliente</h1>
+            </div>
+          </div>
+
+          <div class="d-flex align-items-center gap-3">
+            <span id="topbarDate" class="date-chip d-none d-sm-inline"></span>
+            <span class="avatar-circle avatar-sm" data-user-initials>AD</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="container-fluid px-3 px-lg-4 py-4 flex-grow-1">
+        <div class="mb-3">
+          <a href="clientes.html" class="btn btn-sm btn-bank-outline">← Volver a clientes</a>
+        </div>
+
+        <div id="detailAlert" aria-live="polite"></div>
+
+        <div class="row g-4">
+          <section class="col-12 col-xl-4" aria-label="Perfil del cliente">
+            <div class="bank-card p-4 h-100 d-flex flex-column justify-content-between">
+              <div>
+                <div class="d-flex align-items-center gap-3 mb-4">
+                  <span id="detailAvatar" class="avatar-soft tone-navy">CL</span>
+                  <div class="min-width-0">
+                    <span class="section-kicker d-block">Cliente registrado</span>
+                    <h2 id="detailUsername" class="h4 fw-semibold mb-0 text-truncate">@cliente</h2>
+                  </div>
+                </div>
+
+                <div class="summary-list-row">
+                  <span class="text-muted-bank">Número de cuenta</span>
+                  <strong id="detailAccountNumber" class="font-monospace">—</strong>
+                </div>
+                <div class="summary-list-row">
+                  <span class="text-muted-bank">Saldo actual</span>
+                  <strong id="detailBalance" class="fs-5 amount-positive">$0.00 MXN</strong>
+                </div>
+                <div class="summary-list-row">
+                  <span class="text-muted-bank">Teléfono registrado</span>
+                  <strong id="detailPhone">—</strong>
+                </div>
+                <div class="summary-list-row border-0">
+                  <span class="text-muted-bank">Fecha de registro</span>
+                  <strong id="detailCreatedAt">—</strong>
+                </div>
+              </div>
+
+              <div class="mt-4 pt-3 border-top">
+                <button type="button" id="btnOpenDeleteClient" class="btn btn-outline-danger w-100 mb-2" disabled>
+                  Eliminar cliente
+                </button>
+                <small id="detailDeleteHint" class="text-muted-bank d-block text-center"></small>
+              </div>
+            </div>
+          </section>
+
+          <section class="col-12 col-xl-8" aria-label="Historial de movimientos del cliente">
+            <div class="bank-card p-4 h-100">
+              <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+                <div>
+                  <span class="section-kicker d-block">Movimientos del cliente</span>
+                  <h2 class="h4 fw-semibold mb-0">Historial completo</h2>
+                </div>
+                <a id="linkClientMovementsView" href="movimientos.html" class="btn btn-sm btn-bank-outline">
+                  Abrir en vista de movimientos
+                </a>
+              </div>
+
+              <div class="row g-3 align-items-end pb-3 mb-3 border-bottom">
+                <div class="col-12 col-md-5">
+                  <label for="detailMovementSearch" class="form-label">Buscar en historial</label>
+                  <input
+                    type="search"
+                    class="form-control"
+                    id="detailMovementSearch"
+                    placeholder="Buscar por usuario, cuenta o monto..."
+                  >
+                </div>
+                <div class="col-12 col-md-7 d-flex justify-content-md-end">
+                  <div class="filter-pills" role="group" aria-label="Filtrar movimientos del cliente">
+                    <button type="button" class="btn-filter active" data-detail-filter="ALL">Todos</button>
+                    <button type="button" class="btn-filter" data-detail-filter="DEPOSITO">Depósitos</button>
+                    <button type="button" class="btn-filter" data-detail-filter="ENVIADA">Enviadas</button>
+                    <button type="button" class="btn-filter" data-detail-filter="RECIBIDA">Recibidas</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="table-responsive">
+                <table class="table table-bank table-hover align-middle mb-0">
+                  <thead>
+                    <tr>
+                      <th scope="col">Tipo de movimiento</th>
+                      <th scope="col">Fecha</th>
+                      <th scope="col">Destinatario / Detalle</th>
+                      <th scope="col" class="text-end">Monto</th>
+                    </tr>
+                  </thead>
+                  <tbody id="detailMovementsBody"></tbody>
+                </table>
+              </div>
+
+              <div id="detailMovementsEmpty" class="text-center py-5 text-muted-bank d-none">
+                Este cliente no tiene movimientos registrados.
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div class="modal fade" id="deleteDetailClientModal" tabindex="-1" aria-labelledby="deleteDetailClientModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content bank-modal-content p-2">
+        <div class="modal-header border-0 pb-0">
+          <h2 class="modal-title h4 fw-semibold" id="deleteDetailClientModalLabel">Confirmar eliminación</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <p class="small text-muted-bank mb-0">
+            ¿Deseas eliminar permanentemente al cliente <strong id="detailDeleteClientName"></strong>? Esta acción no se puede deshacer.
+          </p>
+        </div>
+        <div class="modal-footer border-0 pt-0">
+          <button type="button" class="btn btn-bank-outline" data-bs-dismiss="modal">Cancelar</button>
+          <button type="button" id="btnConfirmDetailDelete" class="btn btn-danger">Eliminar cliente</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/cliente-detalle.js"></script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BestBank$ | Registro</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+  <main class="auth-wrapper">
+    <div class="container-fluid p-0">
+      <div class="row g-0 min-vh-100">
+        <section class="col-12 col-lg-5 auth-brand-panel d-flex flex-column justify-content-between">
+          <div>
+            <a href="index.html" class="brand-logo text-white">
+              <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span>BestBank<em>$</em></span>
+            </a>
+          </div>
+
+          <div class="my-5 my-lg-0">
+            <span class="auth-kicker d-block mb-3">Nueva Cuenta</span>
+            <h1 class="mb-3">Comienza a administrar tus finanzas.</h1>
+            <p class="auth-brand-copy mb-0">
+              Crea tu cuenta personal para recibir depósitos y transferir fondos, o registra un perfil administrativo autorizado.
+            </p>
+          </div>
+
+          <small class="text-white-50">Registro protegido · Número de cuenta asignado automáticamente</small>
+        </section>
+
+        <section class="col-12 col-lg-7 d-flex align-items-center justify-content-center p-3 p-sm-4 p-lg-5">
+          <div class="auth-card-panel auth-card-wide">
+            <span class="section-kicker d-block mb-1">Registro</span>
+            <h2 class="h2 fw-semibold mb-1">Crea tu cuenta</h2>
+            <p class="text-muted-bank small mb-4">Completa los datos obligatorios para darte de alta en la plataforma.</p>
+
+            <div id="registerAlert" aria-live="polite"></div>
+
+            <form id="registerForm" novalidate>
+              <div class="row g-3">
+                <div class="col-12 col-md-6">
+                  <label for="regUsername" class="form-label">Usuario</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="regUsername"
+                    name="username"
+                    autocomplete="username"
+                    placeholder="Ej. maria_lopez"
+                    required
+                  >
+                  <div class="invalid-feedback">Ingresa un usuario válido (3 a 30 caracteres).</div>
+                </div>
+
+                <div class="col-12 col-md-6">
+                  <label for="regPhone" class="form-label">Número telefónico</label>
+                  <input
+                    type="tel"
+                    class="form-control"
+                    id="regPhone"
+                    name="phone"
+                    autocomplete="tel"
+                    inputmode="tel"
+                    placeholder="Ej. 4491234567"
+                    required
+                  >
+                  <div class="invalid-feedback">Ingresa un teléfono válido de 10 a 15 dígitos.</div>
+                </div>
+
+                <div class="col-12">
+                  <label for="regPassword" class="form-label">Contraseña</label>
+                  <div class="input-group has-validation">
+                    <input
+                      type="password"
+                      class="form-control"
+                      id="regPassword"
+                      name="password"
+                      autocomplete="new-password"
+                      placeholder="Mínimo 4 caracteres"
+                      minlength="4"
+                      required
+                    >
+                    <button
+                      type="button"
+                      class="btn btn-bank-outline px-3"
+                      data-toggle-password="regPassword"
+                      aria-pressed="false"
+                    >Mostrar</button>
+                    <div class="invalid-feedback">La contraseña debe tener al menos 4 caracteres.</div>
+                  </div>
+                </div>
+
+                <div class="col-12">
+                  <div class="form-check mt-1">
+                    <input class="form-check-input" type="checkbox" id="chkAdmin" name="is_admin">
+                    <label class="form-check-label small fw-semibold" for="chkAdmin">
+                      Registrar esta cuenta como administrador
+                    </label>
+                  </div>
+                </div>
+
+                <div class="col-12 d-none" id="adminCodeWrapper">
+                  <label for="regAdminCode" class="form-label">Código de verificación de administrador</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="regAdminCode"
+                    name="admin_code"
+                    placeholder="Ingresa el código predefinido de acceso"
+                  >
+                  <div class="form-text">Requerido exclusivamente para dar de alta usuarios con rol Administrador.</div>
+                  <div class="invalid-feedback">Ingresa el código de verificación de administrador.</div>
+                </div>
+              </div>
+
+              <button type="submit" id="btnRegisterSubmit" class="btn btn-bank-primary w-100 py-2 mt-4">
+                Registrarme
+              </button>
+            </form>
+
+            <div class="text-center mt-4 pt-2 border-top small text-muted-bank">
+              ¿Ya tienes una cuenta?
+              <a href="index.html" class="fw-semibold text-decoration-none">Volver al inicio de sesión</a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>
