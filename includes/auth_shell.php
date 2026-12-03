@@ -39,6 +39,9 @@ $basePath = $basePath ?? '.';
       © 2025 ByteBank Banco Digital
     </div>
 
+    <!-- Decoración geométrica -->
+    <div class="position-absolute rounded-circle" style="width:420px;height:420px;right:-120px;bottom:-130px;border:75px solid rgba(71,184,120,0.12);pointer-events:none;"></div>
+    <div class="position-absolute rounded-circle" style="width:76px;height:76px;right:96px;bottom:110px;background:rgba(216,243,106,0.9);pointer-events:none;"></div>
   </section>
 
   <!-- Columna del formulario -->
