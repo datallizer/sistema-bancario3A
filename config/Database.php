@@ -2,10 +2,10 @@
 declare(strict_types=1);
 class Database {
 private string $host = "localhost";
-private int $port = 3306;
+private int $port = 3307;
 private string $db_name = "ByteBank";
 private string $username = "root";
-private string $password = ""; // Contraseña vacía por defecto en XAMPP Windows
+private string $password = "413j4ndr0"; // Contraseña vacía por defecto en XAMPP Windows
 private ?PDO $conn = null;
 /**
 * Establece y retorna una instancia única de conexión PDO a MySQL.

@@ -116,28 +116,82 @@ $movements = $transferModel->getAccountMovements((int)$clientInfo['account_id'])
 echo json_encode(['status' => true, 'client' => $clientInfo, 'movements' => $movements]);
 break;
 case 'admin_delete_client':
-if (!isset($_SESSION['user']) || $_SESSION['user']['role'] !== 'admin') throw new Exception("Acceso denegado.");
-$db->beginTransaction();
-$clientUserId = (int)($input['user_id'] ?? 0);
-$stmt = $db->prepare("SELECT a.id, a.balance FROM accounts a JOIN users u ON u.id=a.user_id WHERE u.id=? AND u.role='client' FOR UPDATE");
-$stmt->execute([$clientUserId]);
-$client = $stmt->fetch();
-if (!$client) throw new Exception("Cliente no encontrado.");
-if ((float)$client['balance'] != 0) throw new Exception('El saldo debe ser $0.00.');
-$accountId = (int)$client['id'];
-$db->prepare("DELETE FROM transfers WHERE sender_account_id=? OR receiver_account_id=?")->execute([$accountId, $accountId]);
-$db->prepare("DELETE FROM deposits WHERE account_id=?")->execute([$accountId]);
-$db->prepare("DELETE FROM accounts WHERE id=?")->execute([$accountId]);
-$db->prepare("DELETE FROM users WHERE id=?")->execute([$clientUserId]);
-$db->commit();
-echo json_encode(['status' => true, 'message' => 'Cliente eliminado.']);
-break;
+    // Verificar que haya sesión y que sea admin
+    if (isset($_SESSION['user']) == false) {
+        throw new Exception("Acceso denegado.");
+    }
+    if ($_SESSION['user']['role'] != 'admin') {
+        throw new Exception("Acceso denegado.");
+    }
+
+    // Arrancar la transacción
+    $db->beginTransaction();
+
+    // Sacar el user_id
+    $clientUserId = 0;
+    
+    if (isset($input['user_id'])) {
+        $clientUserId = (int) $input['user_id'];
+    }
+
+    // Buscar la cuenta del cliente
+    $sql = "SELECT a.id, a.balance 
+    FROM accounts a JOIN users u 
+    ON u.id=a.user_id WHERE u.id=? AND u.role='client'";
+
+    $consulta = $db->prepare($sql);
+    $consulta->execute(array($clientUserId));
+    $client = $consulta->fetch();
+
+    if ($client == false) {
+        throw new Exception("Cliente no encontrado.");
+    }
+
+    // Revisar saldo
+    $saldo = (float) $client['balance'];
+    if ($saldo != 0) {
+        throw new Exception('El saldo debe ser $0.00.');
+    }
+
+    // Guardar el id de la cuenta
+    $accountId = (int) $client['id'];
+
+    // Borrar transferencias
+    $sql = "DELETE FROM transfers WHERE sender_account_id=? OR receiver_account_id=?";
+    $consulta = $db->prepare($sql);
+    $consulta->execute(array($accountId, $accountId));
+
+    // Borrar depósitos
+    $sql = "DELETE FROM deposits WHERE account_id=?";
+    $consulta = $db->prepare($sql);
+    $consulta->execute(array($accountId));
+
+    // Borrar cuenta
+    $sql = "DELETE FROM accounts WHERE id=?";
+    $consulta = $db->prepare($sql);
+    $consulta->execute(array($accountId));
+
+    // Borrar usuario
+    $sql = "DELETE FROM users WHERE id=?";
+    $consulta = $db->prepare($sql);
+    $consulta->execute(array($clientUserId));
+
+    // Confirmar
+    $db->commit();
+
+    echo json_encode(array('status' => true, 'message' => 'Cliente eliminado.'));
+    break;
+
 default:
-echo json_encode(['status' => false, 'message' => 'Acción API no válida.']);
-break;
+    echo json_encode(array('status' => false, 'message' => 'Acción API no válida.'));
+    break;
 }
 } catch (Exception $e) {
-if (isset($db) && $db->inTransaction()) $db->rollBack();
-echo json_encode(['status' => false, 'message' => $e->getMessage()]);
+    if (isset($db)) {
+        if ($db->inTransaction()) {
+            $db->rollBack();
+        }
+    }
+    echo json_encode(array('status' => false, 'message' => $e->getMessage()));
 }
 ?>
